@@ -1,0 +1,897 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Marshle Studios Wiki</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: blue wordmark header, 11-button category grid, one category page at a time (#hash), red support + contact footer. Dark-only by choice: red on black. */
+:root{
+  --bg:#0a0606; --panel:#170b0c; --panel2:#22100f; --line:#3d1a1a;
+  --fg:#f4ecec; --muted:#b9a3a3;
+  --red:#e3242b; --red2:#ff4a4f; --blue:#2f9bff; --blue2:#7cc4ff; --gold:#ffc83d; --green:#4fe08a;
+  --display:"Lilita One","Arial Black",Impact,sans-serif;
+  --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  background-image:radial-gradient(ellipse 90% 50% at 50% 0%,color-mix(in srgb,var(--red) 30%,transparent),transparent 70%)}
+a{color:var(--blue2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{padding-block:34px 10px;text-align:center}
+.wordmark{display:inline-block;font-family:var(--display);font-weight:400;font-size:clamp(38px,8vw,76px);line-height:1;letter-spacing:.03em;color:var(--blue);text-decoration:none;
+  text-shadow:0 3px 0 #0b3d7a,0 0 28px color-mix(in srgb,var(--blue) 55%,transparent);-webkit-text-stroke:2px #061a33;paint-order:stroke fill}
+.tag{color:var(--muted);margin:10px 0 0;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding-block:22px 6px}
+.cats a{display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center;text-decoration:none;color:#fff;font-family:var(--display);font-size:19px;letter-spacing:.03em;
+  background:linear-gradient(#2a0d0e,#140606);border:2px solid var(--line);border-radius:10px;box-shadow:0 4px 0 #000;transition:transform .08s,border-color .15s}
+.cats a:hover{border-color:var(--red);transform:translateY(-2px)}
+.cats a.on{background:linear-gradient(var(--red2),var(--red));border-color:var(--red2);box-shadow:0 4px 0 #6a0b0f}
+main{padding-block:26px 20px}
+.page{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:14px;padding:28px clamp(18px,4vw,40px)}
+.crumb{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--red2);margin-bottom:6px}
+.crumb a{color:inherit}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:24px;margin:30px 0 8px;color:var(--blue2);text-wrap:balance}
+h3{font-size:16px;margin:18px 0 4px}
+.lede{color:var(--muted);font-size:17px;max-width:65ch;margin:0 0 16px}
+p,li{max-width:70ch}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.kbd{display:inline-block;font-family:var(--mono);font-size:13px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:0 7px;line-height:1.6}
+.note{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:12px 16px;margin:16px 0;max-width:75ch}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.pill.live{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.pill.exp{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.pill.soon{color:var(--blue2);border-color:color-mix(in srgb,var(--blue) 45%,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--red2)}
+.tile span{color:var(--muted);font-size:13.5px}
+.ranks{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:14px 0}
+.rank{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.rank img{width:68px;height:68px;object-fit:contain}
+.rank b{display:block;font-family:var(--display);font-weight:400;font-size:17px}
+.rank small{color:var(--muted)}
+.code{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.code .name{font-family:var(--mono);font-size:16px;color:var(--gold);min-width:170px}
+.code .rw{flex:1 1 200px;min-width:0}
+.btn{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.rar{font-weight:700}.r-common{color:#d2cccc}.r-rare{color:#4ea4ff}.r-epic{color:#c27bff}.r-legendary{color:var(--gold)}
+.dev{display:flex;gap:14px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.dev .av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:22px;background:var(--red);color:#fff}
+.dev div{min-width:0}.dev small{color:var(--muted);display:block}
+.wrapimg{max-width:260px;border-radius:10px;border:1px solid var(--line)}
+/* footer */
+.support-row{display:flex;justify-content:center;padding-block:26px 8px}
+.support{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;font-family:var(--display);font-size:22px;letter-spacing:.04em;padding:12px 30px 12px 20px;border-radius:12px;box-shadow:0 5px 0 #6a0b0f;border:0;cursor:pointer}
+.support:hover{background:var(--red2)}
+.support svg{width:30px;height:30px;flex:none}
+footer{padding-block:10px 40px;text-align:center;color:var(--muted);font-size:13.5px}
+.mail{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:12px 0}
+.mail span.addr{font-family:var(--mono);color:var(--fg);user-select:all}
+.socials{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.socials a{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line)}
+.socials a:hover{border-color:var(--red)}
+.socials svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--red);color:var(--fg);padding:10px 16px;border-radius:8px;font-size:14px;z-index:20}
+/* studio hub: one big button per game */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:22px 0 6px}
+.game{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:190px;padding:24px;text-align:center;text-decoration:none;color:#fff;border-radius:16px;
+  border:3px solid var(--line);box-shadow:0 6px 0 #000;transition:transform .1s,border-color .15s}
+.game:hover{transform:translateY(-3px)}
+.game b{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:.02em;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.game span{color:rgba(255,255,255,.85);font-size:14.5px;max-width:34ch}
+.game.arena{background:linear-gradient(160deg,#1d4f9a,#0b1f45 60%,#3b0a0e);border-color:#2f9bff}
+.game.arena:hover{border-color:#7cc4ff}
+.game.mall{background:linear-gradient(160deg,#3b2a6b,#160f2e 60%,#0b0b12);border-color:#9a7cff}
+.game.mall:hover{border-color:#c6b6ff}
+.game.city{background:linear-gradient(160deg,#d8552b,#7a1f5c 55%,#1b1035);border-color:#ff9a5c}
+.game.city:hover{border-color:#ffc9a3}
+.gamecard{display:flex;flex-direction:column;gap:10px}
+.game small{color:rgba(255,255,255,.7);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(#41d36b,#22a24a);color:#fff;text-decoration:none;
+  font-family:var(--display);font-size:24px;letter-spacing:.05em;padding:10px 26px;border-radius:12px;box-shadow:0 5px 0 #0f5a26;border:2px solid #5ef08a}
+.play:hover{background:linear-gradient(#55e07d,#2bb456)}
+.play svg{width:22px;height:22px;flex:none}
+.gamebar .play{font-size:17px;padding:5px 16px;box-shadow:0 3px 0 #0f5a26;border-radius:10px;color:#fff;border:2px solid #5ef08a}
+.gamebar{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+.gamebar b{font-family:var(--display);font-weight:400;font-size:26px;color:#fff}
+.gamebar a{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:3px 12px}
+.gamebar a:hover{color:#fff;border-color:var(--blue)}
+@media (prefers-reduced-motion:reduce){.cats a{transition:none}.cats a:hover{transform:none}.game{transition:none}.game:hover{transform:none}}
+</style>
+
+
+
+<!-- PASSWORD LOCK: white screen until the right password is typed (only its SHA-256 hash is stored here). Unlocks once per browser. -->
+<div id="gate" style="position:fixed;inset:0;z-index:9999;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 22px Arial,Helvetica,sans-serif;padding:20px;text-align:center">
+  <div style="font-size:32px;font-weight:700">Invalid Access.</div>
+  <form id="gateForm" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+    <label for="gatePw">Enter Password:</label>
+    <input id="gatePw" type="password" autocomplete="off" autofocus style="font:inherit;font-weight:400;padding:8px 12px;border:2px solid #000;border-radius:4px;width:240px;max-width:80vw;color:#000;background:#fff">
+    <button type="submit" style="font:inherit;font-size:18px;padding:6px 22px;border:2px solid #000;border-radius:4px;background:#fff;color:#000;cursor:pointer">Enter</button>
+    <div id="gateMsg" style="min-height:24px;font-size:16px;font-weight:400"></div>
+  </form>
+  <a href="https://discord.gg/D3Kh7YVxDj" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;font-size:17px;color:#5865f2;text-decoration:underline"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#5865f2" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Get the code on our Discord</a>
+</div>
+<script>
+(function(){
+  var HASH = "ee393a20331c1b2f6e2a31d1ca2b274b75bdbf470db3bb7f6baa677379363aa4";
+  var gate = document.getElementById("gate");
+  function unlock(){ gate.remove(); document.documentElement.style.overflow = ""; }
+  try { if (localStorage.getItem("wikiUnlock") === HASH) { unlock(); return; } } catch (e) {}
+  document.documentElement.style.overflow = "hidden";
+  document.getElementById("gateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = document.getElementById("gatePw").value;
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(pw)).then(function(buf){
+      var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+      if (hex === HASH) { try { localStorage.setItem("wikiUnlock", HASH); } catch (e) {} unlock(); }
+      else { document.getElementById("gateMsg").textContent = "Wrong password."; document.getElementById("gatePw").value = ""; }
+    });
+  });
+})();
+</script>
+
+<header class="in">
+  <a class="wordmark" href="#">MARSHLE STUDIOS WIKI</a>
+  <p class="tag">The official wiki for every Marshle Studios game on Roblox</p>
+  <div class="gamebar" id="gamebar" hidden></div>
+  <nav class="cats" id="cats" aria-label="Wiki categories"></nav>
+</header>
+
+<main class="in"><div class="page" id="page"></div></main>
+
+<div class="in support-row">
+  <a class="support" id="support" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+    SUPPORT
+  </a>
+</div>
+
+<footer class="in">
+  <div>Need help or have a question? Email us:</div>
+  <div class="mail"><span class="addr" id="addr">MarshleStudios@gmail.com</span><button class="btn" type="button" id="copymail">Copy email</button><a class="btn" id="mailto" href="mailto:MarshleStudios@gmail.com" style="text-decoration:none">Open email app</a></div>
+  <div class="socials">
+    <a id="s-youtube" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#ff0000"/><path d="M10 8.5v7l6-3.5z" fill="#fff"/></svg></a>
+    <a id="s-discord" href="#" target="_blank" rel="noopener" aria-label="Discord"><svg viewBox="0 0 24 24"><path fill="#5865f2" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4a12.8 12.8 0 0 1-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.9-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg></a>
+    <a id="s-twitch" href="#" target="_blank" rel="noopener" aria-label="Twitch"><svg viewBox="0 0 24 24"><path fill="#9146ff" d="M4 1 2 5v15h5v3h3l3-3h4l5-5V1H4Zm16 13-3 3h-5l-3 3v-3H5V3h15v11Z"/><path fill="#9146ff" d="M15 6.5h2v5h-2zm-5 0h2v5h-2z"/></svg></a>
+    <a id="s-twitter" href="#" target="_blank" rel="noopener" aria-label="Twitter (X)"><svg viewBox="0 0 24 24"><path fill="#fff" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.4h2L6.5 3.2H4.3Z"/></svg></a>
+  </div>
+  <div>© 2026 Marshle Studios · Marshle Studios Wiki</div>
+  <div style="margin-top:6px">Created By <b>Marshle</b> From <b>Marshle Studios</b></div>
+</footer>
+
+<script>
+/* Put your real links here. Empty = "coming soon" message instead of a broken link. */
+const LINKS = {
+  support: "https://discord.gg/DV6H7y7a7K",   // red SUPPORT button (support server)
+  discord: "https://discord.gg/RtnPWhq6J5",   // community Discord
+  youtube: "https://www.youtube.com/@MarshleStudios",
+  twitch: "https://www.twitch.tv/marshlestudiosroblox",
+  twitter: "https://x.com/MarshleStudiosX"
+};
+
+const RANKS = ["Unranked","Bronze","Silver","Gold","Platinum","Obsidian","Diamond","Onyx","Nemesis","Archnemesis"];
+const CODES = [
+ {c:"CHRISTMAS", r:"5 keys + Candy Cane wrap"},
+ {c:"ISAAC", r:"2 keys + 500 Clash Coins"},
+ {c:"MARSHLE", r:"5 keys"},
+ {c:"MARSHLE STUDIOS", r:"5 keys"},
+ {c:"ARENA CLASH", r:"Arena Clash wrap"}
+];
+const EXPIRES = new Date("2026-12-28T00:00:00Z");
+
+const ARENA_PAGES = [
+ {id:"home", title:"Home", html:`
+  <h1>Welcome to the Arena Clash Wiki</h1>
+  <p class="lede">Arena Clash is a fast, round-based duel shooter on Roblox by Marshle Studios. Pick a loadout, win five rounds, climb the ranks and collect skins, wraps and charms.</p>
+  <p>Pick a category above to read about it. Use the Marshle Studios Wiki title at the top to go back to all games.</p>
+  <div class="grid">
+   <div class="tile"><b>54 weapons</b><span>44 regular weapons plus 10 secret Christmas weapons (and one owner-only blaster).</span></div>
+   <div class="tile"><b>10 ranks</b><span>From Unranked all the way to Archnemesis.</span></div>
+   <div class="tile"><b>430 cosmetics</b><span>Skins, wraps, charms and finishers, plus 30 Christmas items.</span></div>
+   <div class="tile"><b>🎄 Christmas event</b><span>All of December: Candy, the Elf Workshop and an Advent calendar.</span></div>
+   <div class="tile"><b>1v1 to 5v5</b><span>Plus three-team modes, FFA and Ranked.</span></div>
+  </div>`},
+
+ {id:"maps", title:"Maps", html:`
+  <h1>Maps</h1>
+  <p class="lede">Every match starts with a 10-second map vote. Each map has a normal version for small fights and a Big version for larger modes.</p>
+  <div class="tablebox"><table>
+   <tr><th>Map</th><th>Versions</th><th>Best for</th></tr>
+   <tr><td><b>10 themed arenas</b></td><td>Normal + Big</td><td>Normal for 1v1 and 2v2, Big for 3v3 and up</td></tr>
+   <tr><td><b>Foundry</b></td><td>Normal</td><td>The tutorial match is played here</td></tr>
+   <tr><td><b>Baseplate</b></td><td>One size</td><td>Pure aim duels with no cover</td></tr>
+   <tr><td><b>Crossroads</b></td><td>One size</td><td>Close fights around street corners</td></tr>
+  </table></div>
+  <h2>Map tips</h2>
+  <ul><li>Big maps reward long-range weapons. Small maps reward shotguns and melee.</li><li>Learn where the cover is in the first round. You have to win 5 rounds, so it pays off.</li></ul>
+  <div class="note"><span class="pill soon">Coming soon</span> A full gallery of every map, and Christmas maps for December.</div>`},
+
+ {id:"ranked", title:"Ranked", html:`
+  <h1>Ranked</h1>
+  <p class="lede">Queue Ranked from the green PLAY button. Wins move you up, losses move you down, and your rank shows on your profile and the Ranked leaderboard.</p>
+  <div class="ranks">${RANKS.map((r,i)=>`<div class="rank"><img src="Images/Rank_${r}.png" alt="${r} badge"><b>${r}</b><small>Tier ${i}</small></div>`).join("")}</div>
+  <h2>How it works</h2>
+  <ul><li>Ranked is a 1v1 duel, first to 5 rounds.</li><li>Everyone starts at Unranked.</li><li>Archnemesis is the highest rank in the game.</li><li>The top 10 Ranked players are shown on the leaderboard in the lobby.</li></ul>`},
+
+ {id:"developers", title:"Developers", html:`
+  <h1>Developers</h1>
+  <p class="lede">Arena Clash is made by <b>Marshle Studios</b>.</p>
+  <div class="grid">
+   <div class="dev"><div class="av">M</div><div><b>Marshle</b><small>Founder and lead developer. Also hosts the in-game tutorial.</small></div></div>
+   <div class="dev"><div class="av"><img src="Images/Dev_Isypie17.png" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover"></div><div><b>Isypie17</b><small>Admin</small></div></div>
+   <div class="dev"><div class="av">S</div><div><b>Studiocreator0271</b><small>Developer</small></div></div>
+   <div class="dev"><div class="av">L</div><div><b>Lillyliberty4</b><small>Moderator</small></div></div>
+   <div class="dev"><div class="av">M</div><div><b>MarshleStudiosTester</b><small>Tester</small></div></div>
+  </div>
+  <h2>Contact the team</h2>
+  <p>Use the red Support button below to join the Discord support server, or email the address at the bottom of the page.</p>`},
+
+ {id:"lobby", title:"Lobby", html:`
+  <h1>Lobby</h1>
+  <p class="lede">The lobby is an indoor hub. You spawn in the Spawn Hall and every room opens off the main corridor.</p>
+  <div class="tablebox"><table>
+   <tr><th>Area</th><th>What's there</th></tr>
+   <tr><td><b>Spawn Hall</b></td><td>Where you spawn. In December it has the Christmas Admin Pad, the Advent Calendar and the elves' sleigh (Elf Workshop).</td></tr>
+   <tr><td><b>Corridor</b></td><td>Leaderboards for Ranked, Wins, Eliminations and Win Streak.</td></tr>
+   <tr><td><b>Armory</b></td><td>Weapon display tables. Press <span class="kbd">E</span> to look at a weapon.</td></tr>
+   <tr><td><b>Shooting Range</b></td><td>Still and moving dummies. A dummy's health bar only shows once you hit it. Every weapon is free to try here.</td></tr>
+   <tr><td><b>Duels Room</b></td><td>A centre aisle with a bay on each side for every mode: 1v1 nearest the door, then 2v2, 3v3, 4v4 and 5v5 at the far end. Bots fill empty spots after 8 seconds. Three-team modes and FFA are on the PLAY button.</td></tr>
+  </table></div>
+  <h2>3-team modes</h2>
+  <p>Press the green PLAY button and pick <b>1v1v1</b>, <b>2v2v2</b> or <b>3v3v3</b> under <b>3 TEAMS</b>. Three teams (Blue, Orange and Green) fight in the same arena.</p>
+  <h2>Players and parties</h2>
+  <p>Click a player for options, or double-click to see their profile card. Parties hold up to 5 players.</p>`},
+
+ {id:"weapons", title:"Weapons", html:`
+  <h1>Weapons</h1>
+  <p class="lede">44 weapons in 7 types. Buy them with Clash Coins, level them up with eliminations, and try any of them for free in the Shooting Range.</p>
+  <div class="tablebox"><table>
+   <tr><th>Type</th><th>How it works</th><th>Examples</th></tr>
+   <tr><td><b>Hitscan</b></td><td>Hits instantly where you aim. Damage drops at long range.</td><td>Ion Blaster, Pulse Beam</td></tr>
+   <tr><td><b>Projectile</b></td><td>Fires a shot that travels through the air.</td><td>Bow (hold to charge, 30 to 60 damage)</td></tr>
+   <tr><td><b>Flame</b></td><td>Short-range stream.</td><td>–</td></tr>
+   <tr><td><b>Melee</b></td><td>Close-range swings.</td><td>–</td></tr>
+   <tr><td><b>Throwable</b></td><td>Grenades, smokes and flashes.</td><td>–</td></tr>
+   <tr><td><b>Heal</b></td><td>Restores health mid-round.</td><td>–</td></tr>
+   <tr><td><b>Deploy</b></td><td>Placed on the map and triggers by itself.</td><td>Laser Tripmine, Void Tripmine, Launch Pad</td></tr>
+  </table></div>
+  <h2>New weapons</h2>
+  <div class="tablebox"><table>
+   <tr><th>Weapon</th><th>Slot</th><th>What it does</th><th>Price</th></tr>
+   <tr><td><b>Storm Carbine</b></td><td>Primary</td><td>Full-auto lightning rounds. 17 damage, 35 shots per mag.</td><td>1,600 💰</td></tr>
+   <tr><td><b>Gravity Cannon</b></td><td>Primary</td><td>Slow purple orbs that explode on impact. 70 damage.</td><td>1,900 💰</td></tr>
+   <tr><td><b>Hornet SMG</b></td><td>Secondary</td><td>Very fast fire with a 40-round mag.</td><td>1,000 💰</td></tr>
+   <tr><td><b>Boomerang Blade</b></td><td>Melee</td><td>Long curved reach and quick swings. 50 damage.</td><td>1,000 💰</td></tr>
+   <tr><td><b>Sticky Bomb</b></td><td>Utility</td><td>A gooey bomb with a 1.5 second fuse. 85 damage.</td><td>950 💰</td></tr>
+   <tr><td><b>Void Tripmine</b></td><td>Utility</td><td>Drops at your feet and arms after 2 seconds. When an enemy gets close it explodes for 100 damage. Lasts 90 seconds.</td><td>1,300 💰</td></tr>
+  </table></div>
+  <h2>Owner weapon: Marshle Studios Blaster</h2>
+  <div class="grid">
+   <div class="dev"><img src="Images/MarshleStudiosLogo.png" alt="Marshle Studios logo" style="width:72px;height:72px;border-radius:50%;flex:none"><div><b>Marshle Studios Blaster</b><small>Owner only. A blue and gold blaster with a glowing barrel and the Marshle Studios logo on both sides. Every shot is a one-shot elimination. Only the Arena Clash owners have it, and nobody else can buy, unlock or fire it.</small></div></div>
+  </div>
+  <h2>Launch Pad</h2>
+  <p>Place a Launch Pad, then run onto it to get flung high into the air. Great for reaching rooftops and surprising people from above.</p>
+  <p>Every player has <b>100 HP</b>. The Assault Rifle, Burst Rifle, Sniper, Handgun and Revolver now use real 3D gun models.</p>
+  <h2>Secret Christmas weapons</h2>
+  <p>10 weapons don't show up anywhere until you buy them from the elves with Candy: Candy Cane Rifle, Icicle Sniper, Snowball Launcher, Tinsel Shotgun, Gingerbread Pistol, Present Popper, Peppermint Blaster, Candy Cane Sword, Nutcracker Axe and Ornament Bomb. See <a href="#christmas">Christmas</a>.</p>
+  <h2>Controls</h2>
+  <p>Press <span class="kbd">E</span> to aim (L2 on controller). A crosshair appears in the middle of your screen and <b>left click shoots</b>. You can also shoot any time with <span class="kbd">L</span> (hold it for automatic weapons). Slide with <span class="kbd">Ctrl</span> while running (you drop into a real slide, leaning back with one leg out in front), crouch with <span class="kbd">C</span>, reload with <span class="kbd">R</span>. You can change all five keys in <a href="#settings">Settings</a> → Controls. Phones get AIM, SLIDE and CROUCH buttons.</p>
+  <p>Prefer looking around with the keyboard? Pick <b>Pointer + WASD Look</b> in <a href="#settings">Settings</a> &rarr; Game &rarr; Mouse Mode: <span class="kbd">W</span> <span class="kbd">A</span> <span class="kbd">S</span> <span class="kbd">D</span> look up, left, down and right, and the arrow keys move you.</p>
+  <div class="note"><span class="pill soon">Coming soon</span> Full stats for every weapon.</div>`},
+
+ {id:"updates", title:"Updates", html:`
+  <h1>Updates</h1>
+  <p class="lede">What's new in Arena Clash.</p>
+  <div class="tablebox"><table>
+   <tr><th>Date</th><th>Update</th></tr>
+   <tr><td>18 Dec 2026</td><td><b>One big leaderboard.</b> Rating, wins, eliminations, best streak and level are now on one board with the top 100. There is also a News button, ranks show in Ranked matches, Isypie17 has December quests, and the duel pads are square.</td></tr>
+   <tr><td>12 Dec 2026</td><td><b>New controls.</b> Mouse Mode <b>Pointer + WASD Look</b>: W A S D look around and the arrow keys walk. The &#x2699;&#xFE0F; &#x1F5E8;&#xFE0F; &#x1F6A9; buttons now hide while a menu is open.</td></tr>
+   <tr><td>12 Dec 2026</td><td><b>Saved commands.</b> Fun admin commands you use in the lobby (fly, god, giant, fire, trails and more) now stay on in your matches and every time you respawn.</td></tr>
+   <tr><td>12 Dec 2026</td><td><b>Free Reward + 3-team modes.</b> A new Free Reward gift in the Spawn Hall gives 5,000 Clash Coins and a Skin Case. 1v1v1, 2v2v2 and 3v3v3 are now in the PLAY menu.</td></tr>
+   <tr><td>12 Dec 2026</td><td><b>Invite rewards.</b> Inviting a friend now also gives a <b>Skin Case</b>, to you and to the friend who joins.</td></tr>
+   <tr><td>3 Dec 2026</td><td><b>Weapons update.</b> 5 new weapons (Storm Carbine, Gravity Cannon, Hornet SMG, Boomerang Blade, Sticky Bomb), the Void Tripmine, the owner-only Marshle Studios Blaster, a new aiming crosshair, shoot with <span class="kbd">L</span>, and Launch Pads now launch you properly.</td></tr>
+   <tr><td>2 Dec 2026</td><td><b>Slides and tags.</b> Sliding now puts you in a real slide pose that other players can see. New tags: [Normal Guy], [Member] (join the Marshle Studios group), [Owner 👑], [Marshle] and [Isypie17].</td></tr>
+   <tr><td>2 Dec 2026</td><td><b>Preview update.</b> Equip a finisher and watch it play on a copy of your avatar. Press <b>🔍 ZOOM</b> to spin and zoom in on skins, wraps and charms.</td></tr>
+   <tr><td>1 Dec 2026</td><td><b>Christmas update.</b> Christmas lobby, the Elf Workshop with Candy and 10 secret weapons, Candy Admin, the Advent calendar, new Shop tabs with gifting and bundles, Settings (graphics, brightness, volume, controls, tags, languages), the Report button, creator plushie charms on swinging chains, real gun models, a new Duels Room and 500+ new admin commands.</td></tr>
+   <tr><td>28 Nov 2026</td><td><b>Codes update.</b> Redeem codes in the Shop. New over-the-shoulder aiming, sliding, crouching, and a tutorial match hosted by Marshle.</td></tr>
+   <tr><td>28 Nov 2026</td><td><b>Cosmetics update.</b> 400 cosmetics, the new Weapons tab, the Finisher Crate, and no more duplicates from containers.</td></tr>
+   <tr><td>27 Nov 2026</td><td><b>Combat update.</b> 38 weapons, map voting, bots, spectating, parties and player profiles.</td></tr>
+   <tr><td>27 Nov 2026</td><td><b>New lobby.</b> The Armory, Shooting Range and Duels Room.</td></tr>
+  </table></div>
+  <h2>Coming next</h2>
+  <ul><li>Change your loadout at the start of every round</li><li>A scrollable map vote with every map</li></ul>`},
+
+ {id:"shop", title:"Shop", html:`
+  <h1>Shop</h1>
+  <p class="lede">Spend Clash Coins (💰) on cosmetics, weapons, keys and more. The Shop has six tabs.</p>
+  <div class="tablebox"><table>
+   <tr><th>Tab</th><th>What's in it</th></tr>
+   <tr><td><b>Daily</b></td><td>4 featured cosmetics that change every day. Each can be bought once.</td></tr>
+   <tr><td><b>Bundles</b></td><td>A Skin Bundle, a Wrap Bundle and a Charm Bundle, 3 items each for 30% less. New every day.</td></tr>
+   <tr><td><b>Weapons</b></td><td>Every weapon you can buy with Clash Coins.</td></tr>
+   <tr><td><b>Coins</b></td><td>Clash Coin packs for Robux: 500 coins (25 R$), 1,200 + 100 bonus (49 R$), 2,800 + 400 bonus (99 R$), 7,500 + 1,500 bonus (249 R$).</td></tr>
+   <tr><td><b>Keys</b></td><td>Keys, wheel spins and containers.</td></tr>
+   <tr><td><b>Codes</b></td><td>The code box. See <a href="#codes">Codes</a>.</td></tr>
+  </table></div>
+  <h2>Gifts 🎁</h2>
+  <p>Press the 🎁 button next to anything in the Shop, then pick a player in your server to buy it for them. You can stop people sending you gifts in <a href="#settings">Settings</a>.</p>
+  <h2>&#x1F465; Invite friends</h2>
+  <p>Open the Shop's <b>More</b> tab and press <b>INVITE</b> next to <b>Invite friends to the game</b>. When a friend joins from your invite, you <b>both</b> get <b>1 Skin Case + 1 Wrap Box + 2 keys</b>. There's no limit: every friend who joins gives you another reward, even if you're offline when they join.</p>
+  <h2>&#x1F381; Free Reward</h2>
+  <p>Walk up to the red gift on the stone pedestal in the Spawn Hall and press <span class="kbd">E</span>. Like the game and join the <b>Marshle Studios</b> group, then press <b>CLAIM REWARD</b> to get <b>5,000 Clash Coins + 1 Skin Case</b>. One per player.</p>
+  <h2>ClashPass</h2>
+  <p>Each season lasts three months. The free track has 100 tiers. ClashPass Premium adds 100 more tiers for <b>49 Robux</b>, once per season.</p>
+  <h2>Containers</h2>
+  <div class="tablebox"><table>
+   <tr><th>Container</th><th>Gives</th><th>Cost to open</th></tr>
+   <tr><td>Skin Case</td><td>A random skin</td><td>1 key</td></tr>
+   <tr><td>Wrap Box</td><td>A random wrap</td><td>Free</td></tr>
+   <tr><td>Charm Capsule</td><td>A random charm</td><td>Free</td></tr>
+   <tr><td>Finisher Crate</td><td>A random finisher</td><td>2 keys</td></tr>
+  </table></div>
+  <p>Containers never give an item you already own.</p>`},
+
+ {id:"codes", title:"Codes", html:`
+  <h1>Codes</h1>
+  <p class="lede">Type a code into the code box in the Shop. Codes are not case-sensitive and work once per player.</p>
+  <div id="codes"></div>
+  <p style="color:var(--muted);font-size:13px">These codes were released on 28 Nov 2026 and expire on 28 Dec 2026.</p>`},
+
+ {id:"skins", title:"Skins", html:`
+  <h1>Skins</h1>
+  <p class="lede">Skins change a weapon's whole shape and design. There are 100 skins across 16 themes.</p>
+  <h2>How to get skins</h2>
+  <ul><li>Open <b>Skin Cases</b> (1 key each).</li><li>Invite friends: you and each friend who joins get a free <b>Skin Case</b>. See <a href="#shop">Shop</a>.</li><li>Buy them in the Shop.</li><li>Unlock them on the ClashPass.</li><li><b>Exclusive</b> skins come only from codes and events.</li></ul>
+  <h2>Equipping</h2>
+  <p>Open the Weapons tab, pick a weapon and press <b>Skin</b>. Click any skin to preview it. Locked skins show a 🔒 and tell you how to get them. Press <b>🔍 ZOOM</b> to see it full screen: drag to spin it, and scroll, pinch or use + and − to zoom in. You can also scroll on the weapon in the middle to zoom.</p>
+  <h2>Rarities</h2>
+  <p><span class="rar r-common">Common</span> · <span class="rar r-rare">Rare</span> · <span class="rar r-epic">Epic</span> · <span class="rar r-legendary">Legendary</span></p>`},
+
+ {id:"wraps", title:"Wraps", html:`
+  <h1>Wraps</h1>
+  <p class="lede">Wraps paint colours and patterns over a weapon. There are 100 wraps, and any wrap works on any weapon.</p>
+  <img class="wrapimg" src="Images/Wrap_ArenaClash.png" alt="The Arena Clash wrap">
+  <p style="color:var(--muted);font-size:13px">The Arena Clash wrap, from the code ARENA CLASH.</p>
+  <h2>How to get wraps</h2>
+  <ul><li>Open <b>Wrap Boxes</b> (free to open).</li><li>Redeem codes: <b>CHRISTMAS</b> gives the Candy Cane wrap.</li><li>Buy them in the Shop or unlock them on the ClashPass.</li></ul>
+  <h2>Equipping</h2><p>Weapons tab → pick a weapon → <b>Wrap</b>. Press <b>🔍 ZOOM</b> to look at the wrap up close.</p>`},
+
+ {id:"charms", title:"Charms", html:`
+  <h1>Charms</h1>
+  <p class="lede">A charm is a little object hanging off your gun on a chain. There are 100 charms, from a tennis ball to much sillier things.</p>
+  <h2>Creator Plushies</h2>
+  <p>The <b>Noob</b>, <b>Robloxian</b> and <b>Bacon</b> plushies are Mythic charms you can get from Charm Capsules. Charms hang on a real chain and swing as you move.</p>
+  <p>There are also secret <b>people charms</b>: mini plushies of real players, outfits and all. You can't unbox or buy them. Only Marshle can give them out, and you won't even see them in the game until you have one.</p>
+  <h2>Christmas charms</h2>
+  <p>10 Christmas charms (Mini Christmas Tree, Santa Hat, Reindeer Nose and more) are sold for Candy in the <a href="#christmas">Elf Workshop</a>.</p>
+  <h2>How to get charms</h2>
+  <ul><li>Open <b>Charm Capsules</b> (free to open).</li><li>Buy them in the Shop or unlock them on the ClashPass.</li></ul>
+  <h2>Equipping</h2><p>Weapons tab → pick a weapon → <b>Charm</b>. Press <b>🔍 ZOOM</b> to look at the charm up close.</p>
+  <h2>Finishers</h2><p>A finisher is an effect that plays when you eliminate someone with that weapon. There are 100 of them, like Fireworks, Freeze, Black Hole and Lightning. Weapons tab → pick a weapon → <b>Finisher</b>. When you equip one, a preview plays it on a copy of your avatar. Press <b>▶ PREVIEW</b> to watch any finisher, even a locked one.</p>`},
+
+ {id:"christmas", title:"Christmas", html:`
+  <h1>🎄 Christmas Event</h1>
+  <p class="lede">All of December the lobby is decorated with Christmas trees, twinkling lights, wreaths and candy canes. Everything Christmas disappears again after December. Items you bought stay yours forever.</p>
+  <h2>🍬 Candy</h2>
+  <p>Candy is the Christmas currency. You earn it during December:</p>
+  <ul><li><b>+5 🍬</b> for every match you win</li><li><b>+1 🍬</b> for every elimination</li></ul>
+  <p>Your Candy shows next to your coins in the top-left corner.</p>
+  <h2>🧝 The Elf Workshop</h2>
+  <p>Five elves (Jingle, Twinkle, Sprout, Pip and Holly) sit in a sleigh in the Spawn Hall. Walk up and press <span class="kbd">C</span> to talk to them. Pick <b>Tell me more!</b> to hear their offer, then <b>Show me the stuff!</b> to open the Elf Workshop.</p>
+  <div class="tablebox"><table>
+   <tr><th>Tab</th><th>What you can buy with Candy</th></tr>
+   <tr><td><b>Weapons</b></td><td>10 secret Christmas weapons (150 to 350 🍬). They don't appear anywhere else until you own them.</td></tr>
+   <tr><td><b>Skins</b></td><td>10 skins in Santa, Gingerbread and Snowbound styles (70 to 140 🍬).</td></tr>
+   <tr><td><b>Wraps</b></td><td>10 wraps, like Northern Lights, Tinsel and Gingerbread (25 to 90 🍬).</td></tr>
+   <tr><td><b>Charms</b></td><td>10 charms, like the Mini Christmas Tree, Santa Hat and Snowflake (20 to 80 🍬).</td></tr>
+   <tr><td><b>Admin</b></td><td><b>Candy Admin</b> for 1000 🍬: 500+ commands that work on yourself, forever.</td></tr>
+  </table></div>
+  <h2>👑 Candy Admin</h2>
+  <p>Fly, god mode, noclip, giant and tiny, speed boosts, 100 pets, 200 trails, auras and glows, 100 finisher effects, hats, flips and more. Open them with the ADMIN button. Candy Admin commands only affect you, so nobody can mess with other players. The admin panel shows a <b>Maybe Try...</b> list of good commands to start with.</p>
+  <h2>&#x1F4BE; Saved commands</h2>
+  <p>Fun commands you use in the lobby are saved. They come back every time you respawn, including when a match or a new round starts. One-off actions like flips, launches, explosions and speech bubbles aren't saved. To turn the saved ones off, type <span class="kbd">;clearsaved me</span>. Saved commands reset when you leave the server.</p>
+  <h2>📅 Advent Calendar</h2>
+  <p>From 1 to 25 December, press <span class="kbd">E</span> at the chocolate-box calendar next to the Admin Pad. Open one door a day, in order. Prizes include Skin Cases, Charm Capsules, Wrap Boxes, Finisher Crates, keys and prize-wheel spins. Door 25 has a big bonus!</p>
+  <h2>🎄 Christmas Admin Pad</h2>
+  <p>Stand on the Admin Pad in the Spawn Hall any time in December for free Christmas Admin.</p>`},
+
+ {id:"settings", title:"Settings & Safety", html:`
+  <h1>Settings & Safety</h1>
+  <p class="lede">The ⚙️ Settings and 🚩 Report buttons are always at the top right of your screen, in the lobby and in matches.</p>
+  <h2>⚙️ Settings</h2>
+  <div class="tablebox"><table>
+   <tr><th>Tab</th><th>Options</th></tr>
+   <tr><td><b>General</b></td><td>Graphics (Low / Medium / High), Brightness, Volume, and whether other players can send you gifts.</td></tr>
+   <tr><td><b>Controls</b></td><td>Change the keys for Slide, Crouch, Aim, Reload and Shoot. Click a button, then press the key you want.</td></tr>
+   <tr><td><b>Mouse Mode</b> (Game tab)</td><td><b>Normal</b> = the usual Roblox controls. <b>Pointer + WASD Look</b> = your mouse is a free pointer (you shoot where it points), <span class="kbd">W</span> <span class="kbd">S</span> look up and down, <span class="kbd">A</span> <span class="kbd">D</span> turn left and right, and the <b>arrow keys</b> walk you around. Change how fast it turns with <b>WASD Look Speed</b>.</td></tr>
+   <tr><td><b>Tags</b></td><td>Pick a tag to show above your head. It only shows once you equip it. Everyone has <b>[Clasher]</b> and <b>[Normal Guy]</b>. <b>[Member]</b> is for members of the Marshle Studios group: if you're not in it yet, the game asks <b>Join Marshle Studios?</b> and you can join right there. Owners have <b>[Owner 👑]</b>, Marshle and Isypie17 each have their own name tag, and owners can give out more special tags.</td></tr>
+   <tr><td><b>Language</b></td><td>English, Español, Français, Deutsch, or Morse code just for fun.</td></tr>
+  </table></div>
+  <p>Your settings are saved, so they come back next time you play.</p>
+  <h2>🚩 Reporting a player</h2>
+  <p>Press the 🚩 button and answer 4 questions: the username you're reporting, the reason, what happened, and the name of the game (so we know you're not a bot). The owners read every report themselves. You can send 1 report every 2 minutes.</p>
+  <div class="note">Reports are not read by AI. Making a report for no reason can get you banned or investigated.</div>
+  <h2>🛡️ Anti-cheat</h2>
+  <p>Every server is watched for hacking, like speed hacks, flying, teleporting or going outside the map. Players caught cheating are <b>banned permanently</b>. If you think you were banned by mistake, email <b>MarshleStudios@gmail.com</b> to appeal.</p>`}
+];
+
+/* ------------------------------------------------------------ SURVIVE 99 NIGHTS IN A MALL */
+const MALL_PAGES = [
+ {id:"home", title:"Home", html:`
+  <h1>Survive 99 Nights In A Mall</h1>
+  <p class="lede">You and your party are trapped in a giant shopping mall. When the lights go out, the mannequins come alive. Gather supplies, team up, and try to survive all 99 nights.</p>
+  <p>Pick a category above to read about it. Use the Marshle Studios Wiki title at the top to go back to all games.</p>
+  <div class="grid">
+   <div class="tile"><b>99 nights</b><span>Every night gets harder. Night 20 brings a boss.</span></div>
+   <div class="tile"><b>10 floors</b><span>Plus a parking ramp, a security HQ and a jail.</span></div>
+   <div class="tile"><b>190+ stores</b><span>Shops, a Mega Mart, a Fun Zone and apartments.</span></div>
+   <div class="tile"><b>Phones & apps</b><span>Buy a phone or iPad and use 30 apps in the mall.</span></div>
+  </div>`},
+
+ {id:"howto", title:"How to Play", html:`
+  <h1>How to Play</h1>
+  <p class="lede">Make a party in the lobby, start a run, and survive the nights together. Every party gets its own mall.</p>
+  <h2>Day and night</h2>
+  <ul><li>During the day, explore the stores and grab food, tools and weapons.</li><li>At night the mannequins hunt you. Hide, fight back, and protect your team.</li><li>Survive the night to move on to the next one.</li></ul>
+  <h2>Getting knocked down</h2>
+  <p>If your health runs out you go <b>down</b> instead of dying straight away. A teammate can walk over and <b>revive</b> you. If nobody helps in time, you're out.</p>
+  <h2>Bosses</h2>
+  <p>Night 20 is a boss night, and watch out for the <b>Demolisher</b>.</p>
+  <h2>Backup</h2>
+  <p>You can call backup guards to help you fight.</p>`},
+
+ {id:"mall", title:"The Mall", html:`
+  <h1>The Mall</h1>
+  <p class="lede">The mall is huge: 10 floors of stores with elevators and a parking ramp connecting them. Pick a floor in the elevator to go straight there.</p>
+  <div class="tablebox"><table>
+   <tr><th>Floor</th><th>What's there</th></tr>
+   <tr><td><b>Floors 1 to 4</b></td><td>The main mall: shops, the Security HQ and the costume shop.</td></tr>
+   <tr><td><b>Floor 5</b></td><td>More shops.</td></tr>
+   <tr><td><b>Floor 6</b></td><td>The MEGA MART.</td></tr>
+   <tr><td><b>Floor 7</b></td><td>The Fun Zone: playplace, pools, food court and the Tech Lounge (Apple Store).</td></tr>
+   <tr><td><b>Floor 8</b></td><td>Apartments.</td></tr>
+   <tr><td><b>Floor 9</b></td><td>YouBrokeWeBuy!</td></tr>
+   <tr><td><b>Floor 10</b></td><td>The ID Shop.</td></tr>
+  </table></div>
+  <h2>Around the mall</h2>
+  <ul><li><b>Parking ramp:</b> drive up and down all 10 floors.</li><li><b>Shoppers, dogs and robbers</b> walk around the mall. Keep an eye on the robbers!</li><li><b>Jail:</b> south of the parking lot, with 200 cells, a gym and a courtyard.</li></ul>`},
+
+ {id:"classes", title:"Classes & Gems", html:`
+  <h1>Classes & Gems</h1>
+  <p class="lede">Gems are the main currency. Earn them by playing and spend them on classes and upgrades in the lobby.</p>
+  <h2>Classes</h2>
+  <p>Each class gives you a different way to play. Buy classes in the class shop with gems. Some classes come as game passes.</p>
+  <h2>Getting gems</h2>
+  <ul><li>Survive nights and finish runs.</li><li>Redeem codes (watch for new ones from the team).</li><li>Gem packs in the store.</li></ul>`},
+
+ {id:"phones", title:"Phones & Apps", html:`
+  <h1>Phones & Apps</h1>
+  <p class="lede">Buy a phone or iPad at the <b>Apple Store</b> in the Fun Zone Tech Lounge (floor 7, press <span class="kbd">F</span>). Your devices and apps are saved.</p>
+  <ul><li><b>12 built-in apps</b>, like messages, calls, Safari and your wallet.</li><li><b>18 more apps</b> in the App Store, including games.</li><li>Use your card to pay in shops, take out loans, order food and more.</li></ul>`},
+
+ {id:"security", title:"Security & Jail", html:`
+  <h1>Security & Jail</h1>
+  <h2>Security HQ</h2>
+  <p>The Security HQ on floor 1 has free guns and a golf cart. You need an <b>ID</b> to get past the barrier, and you can buy one at the ID Shop on floor 10.</p>
+  <h2>Jail</h2>
+  <p>The jail sits south of the parking lot. It has 200 cells in 4 cell blocks, a gym and a courtyard. Robbers who get caught end up here.</p>`},
+
+ {id:"events", title:"Events", html:`
+  <h1>Events</h1>
+  <h2>🎃 Halloween (November 2026)</h2>
+  <p>The mall was decorated with pumpkins and ghosts. Players went trick-or-treating at doors all over the mall for <b>candy</b>, and spent it on costumes and skins at the Costume Shop.</p>
+  <div class="note"><span class="pill soon">Coming soon</span> More events. Check back here!</div>`},
+
+ {id:"safety", title:"Safety", html:`
+  <h1>Safety</h1>
+  <h2>🛡️ Anti-cheat</h2>
+  <p>Every server is watched for cheating. Players caught cheating are banned. If you think you were banned by mistake, you can send an appeal in the game, or email <b>MarshleStudios@gmail.com</b>.</p>
+  <h2>Admins</h2>
+  <p>The Marshle Studios team can moderate any server. Be kind to other players.</p>`}
+];
+
+/* ------------------------------------------------------------ HEIST COUNTY */
+const CITY_PAGES = [
+ {id:"home", title:"Home", html:`
+  <h1>Heist County</h1>
+  <p class="lede">A giant open city full of banks, stores and trouble. Rob them, dodge the police, and team up with the city's criminal bosses.</p>
+  <div class="grid">
+   <div class="tile"><b>5 banks</b><span>Each vault holds $5,000.</span></div>
+   <div class="tile"><b>52 stores</b><span>Including gun stores.</span></div>
+   <div class="tile"><b>1 airport</b><span>Shops, escalators and planes to steal.</span></div>
+   <div class="tile"><b>6 stars</b><span>From a few cops to fighter jets.</span></div>
+   <div class="tile"><b>3 bosses</b><span>Sarah, Greg and Rooke can join your crew.</span></div>
+  </div>`},
+ {id:"robbing", title:"Robbing", html:`
+  <h1>Robbing</h1>
+  <div class="note">New here? <b>Marshle</b> hosts a short tutorial the first time you play, and finishing it pays $500. Press the <b>&#x1F4DC;</b> button at the top right (or F1) any time for a guide with pictures.</div>
+  <p class="lede">You start with $500, a pistol and your fists. Press <span class="kbd">E</span> next to things to use them.</p>
+  <h2>Houses and stores</h2>
+  <ul><li><b>Houses:</b> steal watches, laptops and more. Every house looks different inside. Going in counts as trespassing, so be quick!</li><li><b>Stores:</b> hold a gun and rob the register, or go up to the things on the shelves and press <span class="kbd">E</span> to steal them one by one.</li><li><b>Military base:</b> the crates are worth it, but stealing one gets you 5 stars.</li></ul>
+  <h2>What's in the stores?</h2>
+  <ul><li><b>Burger, pizza, coffee and donut shops:</b> tables, booths and a real kitchen. The burger shop has a fridge, a stove, meat on the hot plate, fries and buns.</li><li><b>Clothes store:</b> racks full of shirts, mannequins and fitting rooms.</li><li><b>Phone store:</b> tables of phones, tablets, laptops and headphones. A phone is worth $180.</li><li><b>Jewelry store:</b> rings, watches and necklaces worth $280 to $350. Stealing one takes longer and gives you <b>2 stars</b>.</li><li><b>Gun store:</b> the guns on the wall are worth $200 each and give you 2 stars.</li><li>Stolen things are back on the shelf after 4 minutes.</li></ul>
+  <h2>Crime combo &#x1F525;</h2>
+  <ul><li>Steal again within <b>25 seconds</b> to build a combo. Every step gives you <b>10% more money</b>, up to <b>double</b>.</li></ul>
+  <h2>The money truck &#x1F4B0;</h2>
+  <ul><li>An armored truck drives from bank to bank. Press <b>Truck</b> on your phone to put a marker on it.</li><li>Shoot it until it stops. <b>3 guards</b> get out!</li><li>Hold <span class="kbd">E</span> at the back doors, then grab the <b>8 money bags</b>. Each one is worth $400, or more with a combo.</li><li>The next truck comes about 7 minutes later.</li></ul>
+  <h2>Banks</h2>
+  <ul><li>Buy <b>TNT</b> at a gun store for $250.</li><li>Point a gun at the teller. Half the time they hand over the <b>keycard</b>. The other half they shoot back, and you take the keycard from the drawer.</li><li>Scan the keycard at the metal door.</li><li>Plant the TNT on the vault door and get back!</li><li>Hold <span class="kbd">E</span> to <b>turn the big wheel</b>. Then the heavy door swings open.</li><li>Grab all the stacks of Roblox bills: $5,000 in total.</li></ul>`},
+ {id:"stars", title:"Stars & Police", html:`
+  <h1>Stars & Police</h1>
+  <div class="tablebox"><table>
+   <tr><th>Stars</th><th>Who comes after you</th></tr>
+   <tr><td><b>1 to 3</b></td><td>More and more cops on foot.</td></tr>
+   <tr><td><b>4</b></td><td>5 police cars, 2 helicopters and 7 bikes. When they get close, the officers get out and chase you on foot.</td></tr>
+   <tr><td><b>5</b></td><td>The military joins in.</td></tr>
+   <tr><td><b>6</b></td><td>Everything, plus army trucks and fighter jets.</td></tr>
+  </table></div>
+  <ul><li><b>Restricted areas:</b> the military base, the staff rooms in banks and the police station give you 2 stars right away, and more the longer you stay. Walking up to the base fence counts too!</li><li><b>Hit and run:</b> hurting people, stealing, trespassing and running people over all give you stars.</li><li><b>BUSTED:</b> with 4 stars or less you can be arrested. The cop puts you on the ground in handcuffs, and you wait 30 seconds in jail in an orange jumpsuit.</li><li><b>WASTED:</b> if you're killed, you wake up outside a hospital and <b>your stars are gone</b>.</li><li>Outrun the police and stay out of sight to lose your stars. At 6 stars they never stop, and you can&#39;t sleep.</li></ul>
+  <h2>Your health</h2>
+  <ul><li>The bar at the bottom shows your health. Press <b>+</b> to fill it up right away for <b>3 Robux</b>. You can also use a medkit, eat or sleep at home.</li></ul>
+  <h2>Food and hunger &#x1F354;</h2>
+  <ul><li>The orange bar is your <b>hunger</b>. A full bar lasts about 16 minutes, and running makes you hungry faster.</li><li>When it's empty you slowly lose health.</li><li><b>Steal</b> food with <span class="kbd">E</span> or <b>buy</b> it with <span class="kbd">T</span> in grocery, burger, pizza, coffee and donut stores. Stealing gives you 1 star.</li><li>Open a fridge in a house and take something out. Your own fridge is free.</li><li>Click with the food in your hand to eat it.</li></ul>
+  <h2>Jailbreaks</h2>
+  <ul><li>Every arrest puts you in jail for <b>10 minutes</b>. A hint on the screen says: <b>HINT: Press F At The Vent</b>.</li><li>Any other player can free you: go into the police station, walk up to the cell and hold <span class="kbd">E</span>. The bars slide down, so run!</li><li>Walking into the police station gives you <b>2 stars</b> right away, and the cops inside come after you. Whoever gets freed has a 20-second head start.</li><li>Police officers can walk in, but they can't free anybody.</li></ul>
+  <h2>Jail vents &#x1F573;&#xFE0F;</h2>
+  <ul><li>Every cell has a vent in the floor near the back wall. Hold <span class="kbd">F</span> (Triangle / Y on a controller) to crawl in. You shrink so you fit!</li><li>The tunnels go under the police station. Some are dead ends. The real way out comes up at a manhole on the far side of the block.</li><li><b>Red lasers</b> block some tunnels. Touch one and you're back in your cell, and that vent is welded shut. Hold the panel next to them for <b>5 seconds</b> to turn them off for 45 seconds.</li><li>A guard who sees you open the vent welds it shut.</li><li>After you escape (through a vent or when a friend frees you) you wear your <b>prison clothes for 10 seconds</b>. If the police see you in them, they arrest you again and weld your vent shut. Once the clothes are gone, the police don't recognise you.</li></ul>
+  <h2>Getting arrested</h2>
+  <ul><li>&#x1F3F3;&#xFE0F; <b>SURRENDER:</b> with 1 to 5 stars, press the SURRENDER button next to your stars, or hold <span class="kbd">B</span> (hold Square / X on a controller) for 1 second. You put your hands up, the police stop shooting, and an officer walks up and arrests you. You can't surrender at 6 stars: the army doesn't take prisoners.</li><li>FREEZE! The cop grabs you and puts you face down on the ground. Your hands go behind your back in silver handcuffs with a chain, and the police take your <b>mugshot</b>.</li><li>Your orange prison outfit has your own number on it, like 07, 067 or 384.</li></ul>
+  <h2>Losing your cash</h2>
+  <ul><li><b>Arrested:</b> the police take <b>all</b> your cash.</li><li><b>WASTED:</b> you wake up outside the closest of the <b>5 hospitals</b> and the bill is <b>$500</b>.</li><li>Every time you spend or lose money you see it in red under your cash. New money is green.</li></ul>
+  <h2>The police station and wanted posters</h2>
+  <ul><li>The station has a front desk, an office with computers and a cell block with 6 cells.</li><li>Get a star and your picture, name and username show up on <b>WANTED posters</b> all over the city, with your stars. If several players are wanted, the posters take turns.</li><li>Escape Jail takes you straight to the city center.</li></ul>
+  <h2>Jumping out of a moving car</h2>
+  <ul><li>Press jump while you drive fast: you fly out in <b>slow motion</b> and roll over the ground.</li><li>A low jump costs a little health. Dropping from <b>45 studs or higher</b> means WASTED.</li></ul>
+  <h2>The beach and the ocean &#x1F988;</h2>
+  <ul><li>The beach is in the <b>south</b> of the city. It's on the map. People lie on blankets under umbrellas.</li><li>Hold <kbd>E</kbd> at a cooler to steal an <b>energy drink</b>. You get an Energy Soda that makes you run much faster. Some people fight you for it!</li><li>Under water you have <b>20 seconds of air</b>. Hold <kbd>Space</kbd> to swim up and breathe. With no air left you lose health every second.</li><li><b>Sharks</b> hunt you in deep water. A bite takes 40 health. They need <b>2 shots</b>, and beating one gives $250 and 1 star. They can't come onto the beach.</li><li><b>Fish</b> need 1 shot. You get $15 and 1 star.</li><li>If you crash a car or a jet into the ocean, you jump out and it sinks. The sharks hear the splash, so swim back fast!</li></ul>
+  <h2>Best friends with Sarah &#x1F49B;</h2>
+  <ul><li>Team up with Sarah for about 5 minutes and she asks: "Can we be best friends?" Say yes and you get a <b>SARAH</b> button with a bar that goes up to 1000 points.</li><li>Go up to her and press <kbd>E</kbd>: a hug gives <b>+5</b> and a high five gives <b>+10</b>. You can do one of them every 24 hours.</li><li>You also get <b>+1</b> for every 5 minutes you play. <b>TRACK</b> puts a marker on her until you turn it off.</li><li><b>The big robbery (500 points):</b> a movie plays. Sarah runs out of the bank with a black bag of cash, drops her gun by the gun store, runs into a wall and gets dizzy. The store owner sneaks up, his scared face turns into a devil face and he throws a shoe at her. The police handcuff her, the money goes back to the bank, she gets her mugshot (SARAH 067) and the cell door SLAMS shut.</li><li><b>THE END:</b> free her by paying <b>$2,000,000</b> or by taking the key from the police station front desk. She says <i>"Thanks! You're A True Criminal!"</i>, the credits roll and you get <b>The Winner...</b> badge. Then you are kicked: <i>"You Were Kicked Because You Completed The Game! Heist County II Coming Soon!"</i></li><li>If you join again you see that message with two buttons: <b>PLAY AGAIN</b> starts your Heist County account over from nothing (things bought with Robux stay), <b>LEAVE</b> leaves.</li><li>1000 points: she gives you $100,000!</li></ul>
+  <h2>Fighter jets</h2>
+  <ul><li>Two fighter jets stand on the runway of the military base. A jet carries <b>10 missiles</b>, and they slowly reload. Hold <kbd>E</kbd> to steal one.</li><li><b>Computer:</b> mouse to steer, <kbd>W</kbd> / <kbd>S</kbd> for speed, click to shoot a missile, <kbd>X</kbd> to jump out. On a phone, drag to steer and use the buttons.</li><li>As soon as you are in the air you get <b>5 stars</b>, and army jets and helicopters come after you. Fly for 5 minutes and you get <b>6 stars</b>.</li><li>Turn hard when you see MISSILE! And don't fly into buildings.</li><li>Without a jet, 5 and 6 stars are very hard to get.</li></ul>
+  <h2>Tanks</h2>
+  <ul><li>Three tanks stand at the military base. Press <kbd>E</kbd> to get in. Stealing one gives you <b>4 stars</b>.</li><li>Drive with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> and click to shoot. The turret follows your mouse. On a phone press <b>FIRE</b>, on a controller press X / Square.</li><li>The ammo is <b>infinite</b>. A shell blows up cars, and the cops can't arrest you while the tank still works.</li><li>A friend can ride on the back.</li></ul>
+  <h2>Shooting vehicles</h2>
+  <ul><li><b>Jets, planes and helicopters:</b> after 3 shots smoke comes out and they fall out of the sky. Yours too!</li><li><b>Cars, police cars and bikes:</b> first the engine smokes. Then the car breaks down, flips over or explodes.</li><li>If a police car or bike is destroyed while the officer is still in it, the officer goes down with it.</li></ul>
+  <h2>How many shots?</h2>
+  <ul><li>People: 2. Cops: 3. Soldiers with armor: 5. It's the same for every gun.</li></ul>
+  <h2>No crime? You get kicked!</h2>
+  <ul><li>Play for <b>15 minutes</b> without doing a single crime and you get kicked. You can join again right away.</li><li>The clock only runs while you move around, and any crime starts it over. There is no warning!</li><li>It doesn't count for police officers, in the tutorial, in jail, or while you have stars.</li></ul>`},
+ {id:"phone", title:"Phone & Cars", html:`
+  <h1>Phone & Cars</h1>
+  <p class="lede">Press <span class="kbd">P</span> to open your phone. It has a lock screen, and other players can see it in your hand. The apps are Cars, Teleport, Camera, Truck (finds the money truck), Jobs, Houses, Bank (your money in and out), Map, Photos, Clothes (shows you the way to the closest clothes store) and Settings, where you pick your wallpaper.</p>
+  <h2>Cars</h2>
+  <p>Buy a car once and spawn it near any road for free. Police bullets hurt the car before they hurt you, but at 0 health it blows up.</p>
+  <p>Press <span class="kbd">E</span> next to a car and pick a seat: <b>Driver</b>, <b>Passenger</b>, <b>Back Left</b> or <b>Back Right</b>. Keys 1 to 4 work too, so your friends can ride along. Small cars only have front seats.</p>
+  <div class="tablebox"><table>
+   <tr><th>Car</th><th>Price</th><th>Top speed</th><th>Seats</th><th>Nitro tank</th><th>Health</th><th>Gas tank</th></tr>
+   <tr><td><b>City Car</b></td><td>Free</td><td>55 MPH</td><td>4</td><td>x1</td><td>200</td><td>12 gal</td></tr>
+   <tr><td><b>Pickup</b></td><td>$2,500</td><td>52 MPH</td><td>4</td><td>x1.2</td><td>350</td><td>18 gal</td></tr>
+   <tr><td><b>Big SUV</b></td><td>$6,000</td><td>59 MPH</td><td>4</td><td>x1.4</td><td>500</td><td>20 gal</td></tr>
+   <tr><td><b>Sports Car</b></td><td>$15,000</td><td>76 MPH</td><td>2</td><td>x1.8</td><td>300</td><td>14 gal</td></tr>
+   <tr><td><b>Party Bus</b></td><td>$25,000</td><td>53 MPH</td><td>16</td><td>x1.5</td><td>1,000</td><td>40 gal</td></tr>
+   <tr><td><b>Armored SUV</b></td><td>$40,000</td><td>68 MPH</td><td>4</td><td>x2</td><td>1,600</td><td>24 gal</td></tr>
+   <tr><td><b>Hyper Car</b></td><td>$75,000</td><td>94 MPH</td><td>2</td><td>x3</td><td>600</td><td>16 gal</td></tr>
+   <tr><td><b>Golf Cart</b></td><td>$1,000</td><td>35 MPH</td><td>2</td><td>x1</td><td>120</td><td>6 gal</td></tr>
+   <tr><td><b>Taxi</b></td><td>$4,000</td><td>60 MPH</td><td>4</td><td>x1.2</td><td>260</td><td>16 gal</td></tr>
+   <tr><td><b>Heist Van</b></td><td>$8,000</td><td>57 MPH</td><td>4</td><td>x1.3</td><td>600</td><td>24 gal</td></tr>
+   <tr><td><b>Dune Buggy</b></td><td>$10,000</td><td>71 MPH</td><td>2</td><td>x1.6</td><td>250</td><td>10 gal</td></tr>
+   <tr><td><b>Ice Cream Truck</b></td><td>$12,000</td><td>49 MPH</td><td>4</td><td>x1.2</td><td>500</td><td>22 gal</td></tr>
+   <tr><td><b>Muscle Car</b></td><td>$20,000</td><td>82 MPH</td><td>2</td><td>x2</td><td>400</td><td>16 gal</td></tr>
+   <tr><td><b>Convertible</b></td><td>$30,000</td><td>79 MPH</td><td>4</td><td>x1.8</td><td>280</td><td>14 gal</td></tr>
+   <tr><td><b>Limousine</b></td><td>$45,000</td><td>66 MPH</td><td>8</td><td>x1.5</td><td>900</td><td>30 gal</td></tr>
+   <tr><td><b>Monster Truck</b></td><td>$60,000</td><td>63 MPH</td><td>2</td><td>x2.5</td><td>2,000</td><td>35 gal</td></tr>
+   <tr><td><b>Race Car</b></td><td>$100,000</td><td>104 MPH</td><td>1</td><td>x3</td><td>350</td><td>14 gal</td></tr>
+  </table></div>
+  <h2>Gas</h2>
+  <ul><li>Driving uses gas. Holding nitro burns it <b>5 times faster</b>.</li><li>There are 6 gas stations, marked <b>GAS</b> on the map. Stop next to a pump and press <span class="kbd">G</span> to fill up for <b>$1 a gallon</b>.</li><li>When you run low, a marker shows you the closest gas station. With an empty tank your car only rolls slowly and nitro stops working.</li><li>Your own cars remember how much gas they have.</li></ul>
+  <h2>Garages &#x1F527;</h2>
+  <ul><li>Every gas station has a drive-through <b>GARAGE</b>. Drive in and stop, and the GARAGE menu opens.</li><li><b>REPAIR</b>: all damage gone. A full repair costs $300, less damage is cheaper. Wrecks can't be fixed.</li><li><b>FILL UP</b>: a full tank for $1 a gallon.</li><li><b>UPGRADES</b> (only for your own cars, they stay forever):</li></ul>
+  <div class="tablebox"><table>
+   <tr><th>Upgrade</th><th>Every level</th><th>Level 1</th><th>Level 2</th><th>Level 3</th></tr>
+   <tr><td><b>&#x1F680; Engine</b></td><td>+8% top speed</td><td>$2,000</td><td>$5,000</td><td>$10,000</td></tr>
+   <tr><td><b>&#x1F6E1;&#xFE0F; Armor</b></td><td>+25% health</td><td>$1,500</td><td>$4,000</td><td>$8,000</td></tr>
+   <tr><td><b>&#x1F525; Nitro</b></td><td>+35% nitro tank</td><td>$1,000</td><td>$3,000</td><td>$6,000</td></tr>
+  </table></div>
+  <h2>Game passes &amp; Roblox Plus &#x2B50;</h2>
+  <ul><li><b>No Hunger Drain</b> (199 Robux): you never get hungry.</li><li><b>Admin Commands</b> (1,999 Robux): the &#x26A1; button. Kill a player (2 minute wait), Kick a player (5 minute wait), Fly and Infinite Health. It never works on the owner or admins.</li><li><b>More Damage</b> (399 Robux): your weapons do 50% more damage.</li><li><b>Infinite Nitro Forever</b> (399 Robux) and <b>Infinite Nitro 1 Hour</b> (199 Robux).</li><li><b>Infinite Health Forever</b> (999 Robux): you never die.</li><li>&#x2708;&#xFE0F; <b>Fighter Jet</b> (19 Robux): a &#x2708;&#xFE0F; button next to &#x1F4DC; at the top right. Press it, then SPAWN FIGHTER JET: your own jet appears next to you (hold E at the door to fly it). No stars for flying it. One jet at a time, a new one every 30 seconds.</li><li><img src="Images/Heist_Pass_FighterJet.png" alt="Fighter Jet pass" width="110"></li><li>&#x2764;&#xFE0F; <b>Infinite Health (15 Minutes)</b> (99 Robux) and <b>Infinite Health (1 Hour)</b> (379 Robux): press the <b>+</b> next to your health. The time only counts while you play. Your health bar turns pink and shows the time left.</li><li><b>Roblox Plus</b> players get a popup once: pick ONE of these for free, forever. Pressed LATER? The &#x1F381; button at the top right opens it again. Pick Infinite Nitro 1 Hour, Infinite Health 15 Minutes or Infinite Health 1 Hour and you get that time free EVERY day.</li></ul>
+  <p><img src="Images/Heist_Pass_InfiniteHealthForever.png" alt="Infinite Health Forever" width="110"> <img src="Images/Heist_Product_InfiniteHealth15.png" alt="Infinite Health 15 Minutes" width="110"> <img src="Images/Heist_Product_InfiniteHealth1Hour.png" alt="Infinite Health 1 Hour" width="110"></p>
+  <h2>Credits &#x1F3C6;</h2>
+  <ul><li><b>Creator:</b> Marshle Studios. <b>Director:</b> @StudioCreator0271. <b>Ideas:</b> @Marshle.</li><li><b>Coding:</b> Claude AI. <b>Weapon designs:</b> ChatGPT. <b>Helper:</b> @Liambeastt.</li><li><b>Testers:</b> @MarshleStudiosTester, @MarshleStudios, @Isypie17, @Lillyliberty4, @Ciglig6, @LiamBeastt.</li><li>Also on the CREDITS page of &#x1F4DC; HOW TO PLAY, and in the ending.</li></ul>
+  <h2>Donations &amp; Feedback</h2>
+  <ul><li>&#x1F4B5; <b>DONATIONS</b> (top right): Generous 5, Small 10, Big 50, Giant 100, Enormous 250, FlabberGasting 500, Something? 1,000, Aura 5,000, Mr.Beast 10,000 and Elon Musk 100,000 Robux. Donations don't give items, they just help the game.</li><li>&#x1F5E8;&#xFE0F; <b>FEEDBACK</b> (top right): pick Idea, Bug, Praise or Other, write up to 600 letters and press SEND (once a minute). The owner reads every message.</li></ul>
+  <h2>Nitro</h2>
+  <p>Hold <span class="kbd">F</span> (Circle on PlayStation, B on Xbox) while driving for pink flames and a big speed boost. Planes have nitro too: hold <span class="kbd">F</span> (R1 / RB on a controller) while flying. An empty tank refills after 5 minutes. The <b>Infinite Nitro Forever</b> pass (399 Robux) gives you nitro that never runs out. It still burns gas!</p>
+  <h2>Jobs</h2>
+  <ul><li><b>Police Officer:</b> arrest wanted players ($150 per star) and stop robbers ($300), plus $100 every minute. See the Police Officer page.</li><li><b>Heist Driver:</b> get paid for driving other players around, with a bonus if your passenger robs a bank.</li><li><b>Train Driver:</b> drive the train around the city. See the Train page.</li><li><b>Bank Security:</b> guard a bank. When a robber comes in, walk up and press <span class="kbd">E</span> to catch them for <b>$350</b>. Watch out, some are armed! You may go into the staff rooms.</li></ul>
+  <h2>Houses</h2>
+  <ul><li>Six houses from $5,000 to $60,000. The expensive ones have more furniture, like a grand piano, an aquarium and a jukebox.</li><li>When you buy one, the FOR SALE sign disappears and your name goes over the door.</li><li>Sleep in your bed to heal and lose all your stars. It doesn't work with 6 stars.</li><li><b>Use the furniture:</b> sit on sofas and chairs, lie on beds, turn lights, lamps and TVs on and off, cook on the stove, wash your hands, look in drawers and cupboards, read, water the plants, feed the fish, and play the piano and the jukebox.</li></ul>
+  <h2>Teleport, Camera and Photos</h2>
+  <ul><li><b>Teleport:</b> go to the city center or a house you own. You can't use it while you're wanted.</li><li><b>Camera:</b> take pictures or selfies. Look at them in <b>Photos</b>, and press SAVE to keep one after you leave.</li></ul>`},
+ {id:"train", title:"Train", html:`
+  <h1>Train</h1>
+  <p class="lede">The train drives around the whole city and stops by itself at 4 stations: North, East, Beach and West.</p>
+  <h2>Riding the train</h2>
+  <ul><li>The screens at the stations show <b>how many studs away</b> the train is and <b>how long until it arrives</b>.</li><li>It stops for <b>10 seconds</b>. The doors open, so walk in quickly!</li><li>Stand, or press <span class="kbd">E</span> at a seat to sit down.</li><li>The stations are marked TRAIN on the map.</li></ul>
+  <h2>Crashes</h2>
+  <ul><li>Hit the train with a vehicle and <b>both explode</b>. Everyone on the train, in the vehicle or close by is WASTED.</li><li>A new train comes after about 30 seconds.</li></ul>
+  <h2>Train Driver job</h2>
+  <ul><li>Pick <b>Train Driver</b> in the Jobs app on your phone. <span class="kbd">W</span> = faster, <span class="kbd">S</span> = slower, <span class="kbd">H</span> = horn.</li><li>Every station pays <b>$150</b>, plus <b>$50</b> for each passenger.</li><li>If more players have the job, you take turns. At the end of your turn it says <b>YOUR SHIFT ENDED</b>, the next driver takes over and you are put at the station.</li></ul>`},
+ {id:"quests", title:"HEIST QUESTS", html:`
+  <h1>HEIST QUESTS</h1>
+  <p class="lede">You get 3 new quests every day. Finish one and you get the cash right away.</p>
+  <ul><li>Press the <b>HEIST QUESTS</b> button on the left, or open the app on your phone.</li><li>Finish all 3 for a bonus of <b>$2,000</b>.</li></ul>
+  <div class="tablebox"><table>
+   <tr><th>Quest</th><th>Cash</th></tr>
+   <tr><td>Steal 12 things</td><td>$800</td></tr>
+   <tr><td>Steal $3,000 worth of stuff</td><td>$1,200</td></tr>
+   <tr><td>Take 3 piles of cash from a bank vault</td><td>$2,500</td></tr>
+   <tr><td>Get 3 stars, then lose the police</td><td>$1,500</td></tr>
+   <tr><td>Eat 3 times</td><td>$500</td></tr>
+   <tr><td>Drive 10,000 studs</td><td>$700</td></tr>
+   <tr><td>Ride the train for 3 stops</td><td>$900</td></tr>
+   <tr><td>Grab 2 bags from the money truck</td><td>$2,000</td></tr>
+   <tr><td>Get paid 3 times at any job</td><td>$1,000</td></tr>
+   <tr><td>Reach a x5 crime combo</td><td>$900</td></tr>
+   <tr><td>Cook 2 meals on a stove</td><td>$500</td></tr>
+  </table></div>`},
+ {id:"police", title:"Police Officer", html:`
+  <h1>Police Officer</h1>
+  <p class="lede">Open your phone, go to <b>Jobs</b> and become a police officer. You can't join while you're wanted.</p>
+  <h2>Your police car</h2>
+  <ul><li>Press <b>SPAWN POLICE CAR</b> on your phone. It's free.</li><li>The <b>trunk</b> really opens. Take a medkit and body armor out of it every 90 seconds.</li><li>Press <span class="kbd">H</span> for the siren, or press the left stick on a controller.</li></ul>
+  <h2>Good or bad?</h2>
+  <ul><li>Your radio tells you about robbers, thieves and shoplifters. Go up to them and hold <span class="kbd">E</span> to stop them: they give everything back and run away. Only players can be arrested.</li><li>If somebody has a weapon or did something bad, you may shoot.</li><li>Shooting an innocent person, or a robber without a weapon, is a <b>warning</b>. The third one sends you to jail for <b>5 minutes</b>. You can escape for <b>99 Robux</b>.</li></ul>
+  <h2>Arresting players</h2>
+  <ul><li><b>Bad players</b> (with stars, or who just hurt somebody) go to jail and you get paid.</li><li>You can arrest good players too, and nothing happens to you. But they <b>always escape for free</b>, and they keep their cash.</li><li>Shooting a good player is a warning.</li></ul>
+  <h2>Where you can't go</h2>
+  <ul><li>Officers can do almost anything, but stay out of the military base and the STAFF ONLY areas in stores and banks.</li></ul>`},
+ {id:"roads", title:"Roads & Train", html:`
+  <h1>Roads & Train</h1>
+  <p class="lede">The city has road rules, and the police care about them.</p>
+  <h2>Road rules</h2>
+  <div class="tablebox"><table>
+   <tr><th>Rule</th><th>What happens if you break it</th></tr>
+   <tr><td><b>Stop at red</b></td><td>4 warnings, then a $100 fine and 1 star</td></tr>
+   <tr><td><b>City speed limit: 50 MPH</b></td><td>$150 fine if a speed camera catches you (it flashes!)</td></tr>
+   <tr><td><b>Drive on the right</b></td><td>Only a warning</td></tr>
+  </table></div>
+  <ul><li>Break 3 rules and the police come after you with 1 star.</li><li>The traffic lights really work, and other cars stop for them too.</li><li>Yellow light: other drivers stop if they can, but drive on if they are already too close to the line. You can drive through a yellow light without a fine. Only red counts.</li><li>Drivers never stop in the middle of a crossing, cars turning left wait for oncoming traffic, and at stop signs they let the main road go first.</li><li>Crew members don&#39;t follow traffic laws. If one of them drives you, the police notice and chase you!</li></ul>
+  <h2>Parking</h2>
+  <ul><li>Look for the rectangles with a blue <b>P</b> sign outside the stores.</li></ul>
+  <h2>The train</h2>
+  <ul><li>A train goes around the whole city. When the gates close and the bells ring, get off the track: if it hits you, you&#39;re WASTED.</li></ul>
+  <h2>The motorway</h2>
+  <ul><li>Follow the signs out of the city to the airport. The speed limit on the motorway is <b>100 MPH</b>.</li></ul>`},
+ {id:"airport", title:"Airport", html:`
+  <h1>Airport</h1>
+  <p class="lede">Take the motorway out of the city and follow the signs. The airport is on the map too.</p>
+  <h2>Weapon detectors</h2>
+  <ul><li>Three extra runways have <b>50 planes</b> on them. You can fly every one!</li><li>You have to walk through security to get to the planes. If you carry a weapon, the alarm goes off and you get <b>2 stars</b>.</li><li>There&#39;s a <b>25%</b> chance that the machine is broken. Then nobody notices!</li></ul>
+  <h2>Shops and escalators</h2>
+  <ul><li>Escalators take you up to six shops: Snacks, Clothes, Coffee, Toys, Gifts and Books.</li></ul>
+  <h2>Stealing a plane</h2>
+  <ul><li>Walk through a tunnel to one of the <b>3 airliners</b>, or take one of the <b>2 private jets</b>. Hold <span class="kbd">E</span> to steal it.</li><li>Stealing one gives you <b>3 stars</b>, and <b>4 stars</b> when you take off.</li><li>Drive to the runway, hold <span class="kbd">W</span> for speed, then pull up. Steer with the mouse, and press <span class="kbd">X</span> to jump out.</li><li>These planes have no missiles. For those you need a fighter jet from the military base.</li></ul>`},
+ {id:"controls", title:"Controls", html:`
+  <h1>Controls</h1>
+  <p class="lede">Heist County works on computer, phone, tablet and console.</p>
+  <div class="tablebox"><table>
+   <tr><th>What</th><th>Computer</th><th>Controller</th><th>Phone</th></tr>
+   <tr><td><b>Map</b></td><td>M</td><td>D-pad left</td><td>MAP button</td></tr>
+   <tr><td><b>Phone</b></td><td>P</td><td>R3 (press the right stick)</td><td>PHONE button</td></tr>
+   <tr><td><b>Emotes</b></td><td>Q</td><td>D-pad right</td><td>&#x1F600; button</td></tr>
+   <tr><td><b>Fill health</b></td><td>+ button</td><td>D-pad down</td><td>+ button</td></tr>
+   <tr><td><b>Close a menu</b></td><td>X button</td><td>B / Circle</td><td>X button</td></tr>
+   <tr><td><b>Reload</b></td><td>R</td><td>X / Square</td><td>Automatic</td></tr>
+   <tr><td><b>Nitro</b></td><td>F</td><td>B / Circle</td><td>NITRO button</td></tr>
+   <tr><td><b>Fill up gas</b></td><td>G</td><td>Y / Triangle</td><td>GAS button</td></tr>
+   <tr><td><b>Flip your car</b></td><td>R (inside) / E (outside)</td><td>X / Square</td><td>FLIP CAR button</td></tr>
+   <tr><td><b>Always sprint</b></td><td>Ctrl + Shift</td><td>Press the left stick</td><td>RUN button</td></tr>
+   <tr><td><b>Jump out of a plane</b></td><td>X</td><td>B / Circle</td><td>Button</td></tr>
+   <tr><td><b>Threaten</b></td><td>L</td><td>Y / Triangle</td><td>THREATEN button</td></tr>
+   <tr><td><b>Crawl into a jail vent</b></td><td>F</td><td>Y / Triangle</td><td>Hold the button</td></tr>
+   <tr><td><b>&#x1F4DC; How to play</b></td><td>F1</td><td>Pick the &#x1F4DC; button</td><td>&#x1F4DC; button (top right)</td></tr>
+  </table></div>
+  <ul><li>With a controller, guns have a crosshair in the middle and help you aim a little.</li></ul>`},
+ {id:"clothes", title:"Clothes", html:`
+  <h1>Clothes</h1>
+  <p class="lede">Go to the counter of a <b>CLOTHES</b> store and press <span class="kbd">E</span>. There are 30 shirts, 30 jeans and shorts, 13 shoes, 8 haircuts, 5 glasses and 3 socks.</p>
+  <h2>Hiding from the police</h2>
+  <ul><li>The police remember what you wore when you broke the law. The more you change, the harder it is to recognise you.</li><li>There is a <b>Santa Claus</b> outfit too. Wear it while you take gifts from a house, and the kid who wakes up thinks you're really Santa!</li><li>They'll still walk up and ask <b>"Is That The Suspect?"</b> Don't let them get too close!</li><li>Holding a weapon gives you away, and a new look doesn't help at 6 stars.</li><li>If they see you change, they remember your new clothes.</li></ul>`},
+ {id:"weapons", title:"Weapons & Items", html:`
+  <h1>Weapons & Items</h1>
+  <p class="lede">Gun stores have four tabs: Guns, Melee, Utility and Christmas.</p>
+  <div class="tablebox"><table>
+   <tr><th>Item</th><th>Price</th><th>What it does</th></tr>
+   <tr><td><b>SMG / Shotgun / Rifle / Sniper</b></td><td>$1,500 / $2,200 / $4,500 / $7,000</td><td>Guns</td></tr>
+   <tr><td><b>Revolver / Desert Eagle / P90 / Crossbow</b></td><td>$1,800 / $3,200 / $5,200 / $5,500</td><td>Guns</td></tr>
+   <tr><td><b>Minigun</b></td><td>$25,000</td><td>200 bullets, very fast</td></tr>
+   <tr><td><b>RPG</b></td><td>$30,000</td><td>Shoots rockets that explode</td></tr>
+   <tr><td><b>Machete / Fire Axe</b></td><td>$1,400 / $2,400</td><td>Strong melee</td></tr>
+   <tr><td><b>Baseball Bat / Frying Pan / Golf Club</b></td><td>$300 / $450 / $700</td><td>Melee</td></tr>
+   <tr><td><b>Crowbar / Sledgehammer</b></td><td>$900 / $1,800</td><td>Stronger melee</td></tr>
+   <tr><td><b>Medkit</b></td><td>$200</td><td>Heals you</td></tr>
+   <tr><td><b>Body Armor</b></td><td>$600</td><td>+75 health until you're WASTED. You wear a real vest</td></tr>
+   <tr><td><b>Smoke Bomb</b></td><td>$350</td><td>The police lose you for 10 seconds</td></tr>
+   <tr><td><b>Energy Soda</b></td><td>$100</td><td>Run faster for 15 seconds</td></tr>
+   <tr><td><b>TNT</b></td><td>$250</td><td>Opens bank vaults</td></tr>
+   <tr><td><b>Candy Cane</b></td><td>$800</td><td>Christmas melee</td></tr>
+   <tr><td><b>Snowball Launcher</b></td><td>$2,000</td><td>Christmas SMG</td></tr>
+   <tr><td><b>Gingerbread Blaster</b></td><td>$3,000</td><td>Christmas shotgun</td></tr>
+   <tr><td><b>Icicle Sniper</b></td><td>$8,000</td><td>Christmas sniper</td></tr>
+   <tr><td><b>Ornament Bomb</b></td><td>$400</td><td>Throw it and run</td></tr>
+  </table></div>
+  <p>Careful: if you hurt somebody on the street, they might run away, or fight back with their fists, a bat or a pistol.</p>
+  <h2>Don&#39;t follow people</h2>
+  <p>If you follow somebody for about 12 seconds, they notice. They run to a car and drive away, and as soon as you stop looking, they&#39;re gone.</p>`},
+ {id:"christmas", title:"Christmas", html:`
+  <h1>Christmas</h1>
+  <p class="lede">Snow, lights, snowmen and a giant tree in the middle of the city.</p>
+  <h2>Stealing gifts</h2>
+  <p>Most houses have gifts under the tree. Open one to find cash, items or even a $1,500 jackpot. There's a <b>25%</b> chance that the kids come downstairs and catch you. Then you choose:</p>
+  <ul><li><b>Leave Gift:</b> put it back, and everybody is happy.</li><li><b>Run With Gift:</b> keep it, but the kids call mom or dad, who chases you with a broom.</li><li><b>Ho Ho Ho, I'm Santa!:</b> half the time they believe you, and you keep the gift.</li></ul>
+  <p>If you take too long, mom or dad comes down anyway.</p>
+  <h2>Day and night</h2>
+  <p>A full day takes 16 minutes. At night the street lights turn on and fewer people and cars are outside. Watch out for traffic: if a car runs you over, you're WASTED.</p>`},
+ {id:"bosses", title:"Bosses", html:`
+  <h1>Criminal Bosses</h1>
+  <p class="lede"><b>Sarah</b>, <b>Greg</b> and <b>Rooke</b> are marked on the map. Talk to them with <span class="kbd">E</span> and pick <b>Team Up</b> or <b>Goodbye</b>.</p>
+  <ul><li>They shoot back at cops who are after you.</li><li>Sometimes they rob a store or bank alone and give you all the cash.</li><li>Press <span class="kbd">M</span>, click a place on the map, and they drive you there.</li></ul>`},
+ {id:"badges", title:"Badges", html:`
+  <h1>Badges</h1>
+  <p class="lede">There are 10 badges to earn. They show up on your Roblox profile.</p>
+  <div class="tablebox"><table>
+   <tr><th>Icon</th><th>Badge</th><th>How to get it</th></tr>
+   <tr><td><img src="Images/Heist_Badge_Welcome.png" alt="Welcome! badge" width="64" height="64"></td><td><b>Welcome!</b></td><td>Join the game.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_FirstFriend.png" alt="First Friend! badge" width="64" height="64"></td><td><b>First Friend!</b></td><td>Team up with your first criminal partner.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_Criminals.png" alt="A Team Of Criminals badge" width="64" height="64"></td><td><b>A Team Of Criminals</b></td><td>Team up with Sarah, Greg and Rooke. You need all three in the same game. Teaming up with the same one again doesn't count.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_Borrowing.png" alt="Sorry Im Just Borrowing. badge" width="64" height="64"></td><td><b>Sorry Im Just Borrowing.</b></td><td>Steal from a house, store or bank.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_SixStars.png" alt="6 Stars badge" width="64" height="64"></td><td><b>6 Stars</b></td><td>Reach 6 stars.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_HolidayTime.png" alt="Holiday Time! badge" width="64" height="64"></td><td><b>Holiday Time!</b></td><td>Get in an airplane (or a fighter jet).</td></tr>
+   <tr><td><img src="Images/Heist_Badge_HatedThatPlace.png" alt="I Hated That Place... badge" width="64" height="64"></td><td><b>I Hated That Place...</b></td><td>Get out of jail: through a vent, when a friend frees you, by paying, or when your time is up.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_BeingBad.png" alt="I Guess Being Bad Is Good? badge" width="64" height="64"></td><td><b>I Guess Being Bad Is Good?</b></td><td>Get kicked for being good (15 minutes of playing without a single crime).</td></tr>
+   <tr><td><img src="Images/Heist_Badge_RealOne.png" alt="A Real One badge" width="64" height="64"></td><td><b>A Real One &#x1F979;</b></td><td>Get 6 stars 100 times. Your count is saved.</td></tr>
+   <tr><td><img src="Images/Heist_Badge_Winner.png" alt="The Winner... badge" width="64" height="64"></td><td><b>The Winner...</b></td><td>Free Sarah from jail (pay $2,000,000 or use the key). The game ends with the credits.</td></tr>
+  </table></div>`},
+ {id:"updates", title:"Updates", html:`
+  <h1>Updates</h1>
+  <div class="tablebox"><table>
+   <tr><th>Date</th><th>Update</th></tr>
+   <tr><td>23 Dec 2026</td><td><b>Crashes &amp; harder stars &#x1F4A5;</b> Drive or fly fast into a traffic light, stop sign, road sign or speed camera and it breaks in half. Your car smokes and blows up a few seconds later, and the police come for the damage. Hit a fire hydrant and water shoots up. Explosions knock poles over too, and they grow back after 45 seconds. Hard crashes into walls or cars damage your car. Every star now takes more crimes than the one before.</td></tr>
+   <tr><td>23 Dec 2026</td><td><b>Sarah: the real ending &#x1F3AC;</b> At 500 points Sarah robs the bank in a full movie (gun store, a shoe, handcuffs, mugshot, cell door slam). Free her for $2,000,000 or with the key, watch the credits, and you have completed the game. Coming back lets you PLAY AGAIN from the start or LEAVE. The new prison door slam is also used for every arrest. The admin Sarah rescue buttons are gone.</td></tr>
+   <tr><td>23 Dec 2026</td><td><b>Admin: GIVE BADGE &#x1F3C5;</b> A new button in the admin panel (PLAYER group). Pick one badge, or ALL BADGES, and the player gets it.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>One-shot missiles &#x1F4A5;</b> Missiles from your fighter jet and shells from your tank now knock out any person or player they hit in ONE shot. (Missiles from the army's jets are the same as before.)</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>New pass: Fighter Jet &#x2708;&#xFE0F;</b> For 19 Robux you get a &#x2708;&#xFE0F; button at the top right that spawns your own fighter jet right next to you. Roblox Plus players can pick it as their free pass too.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>EMOTES &#x1F600;</b> Press <span class="kbd">Q</span> (D-pad &#x25B6; on a controller, or the &#x1F600; button at the top right) for the emote circle with 10 emotes. Press <b>MORE...</b> for all 107: the classic Roblox emotes and the 100 best-selling emotes. Drag one into the circle (or tap it, then tap a spot). Your circle is saved. Surrender is now <b>hold B</b>, and on a controller the phone is now R3 (press the right stick).</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>INFINITE HEALTH &#x2764;&#xFE0F;</b> Press the + next to your health for the new HEALTH shop: Full Health, Infinite Health 15 Minutes (99 Robux), 1 Hour (379 Robux) or FOREVER (999 Robux). The Roblox Plus popup now has 8 choices and opens by itself only once; the &#x1F381; button brings it back until you pick.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>SURRENDER &#x1F3F3;&#xFE0F;</b> With 1 to 5 stars, press SURRENDER next to your stars, hold Q, or hold Square / X on a controller. Hands up: the police stop shooting and an officer arrests you instead. Not at 6 stars. Fixed: when you were zoomed in all the way, your body disappeared during an arrest and only the handcuffs floated in the air.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>5 new badges and THE END! &#x1F3C6;</b> Holiday Time! (get in an airplane), I Hated That Place... (get out of jail), I Guess Being Bad Is Good? (get kicked for being good), A Real One &#x1F979; (6 stars 100 times) and The Winner... (bail Sarah out of jail: the game ends with the credits and music). See the Badges page.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>10 minutes in jail.</b> Every arrest now means 10 minutes in jail, and the screen shows <b>HINT: Press F At The Vent</b>. Fixed: walking out of jail no longer gives you 2 stars.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>New admin commands:</b> SARAH RESCUE (50) starts Sarah's bank robbery and jail rescue right away. SARAH BEST FRIEND (1000) gives 1000 points and the $100,000 reward. Also in the MORE tab and the chat: /sarahrescue50 NAME, /sarahbestfriend1000 NAME.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Credits!</b> A CREDITS page in &#x1F4DC; HOW TO PLAY, and a Credits section here.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Roblox Plus gift! &#x2B50;</b> If you have Roblox Plus, a popup lets you pick <b>1 free game pass for the rest of your life</b>: No Hunger Drain, Admin Commands, More Damage, Infinite Nitro Forever or Infinite Nitro 1 Hour (1 free hour every day).</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>New buttons at the top right:</b> &#x1F4DC; HOW TO PLAY, &#x1F4B5; DONATIONS (from 5 to 100,000 Robux) and &#x1F5E8;&#xFE0F; FEEDBACK (send ideas, bugs or praise to the owner). The owner can press DONE, and you get told your feedback was read.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Planes have NITRO! &#x1F525;</b> Hold <span class="kbd">F</span> (R1 / RB on a controller) while flying an airplane or fighter jet: pink flames and up to 60% faster. Uses the same nitro tank as cars.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Nothing goes through anything:</b> cars, bikes, people and NPCs all bump into each other now. Cars wait for people walking in front of them, and NPCs walk like real people.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>New name: HEIST COUNTY!</b> The game is now called Heist County. The A Team Of Criminals badge is fixed: you need to team up with Sarah, Greg AND Rooke in the same game. Partners from earlier visits don't count any more, and teaming up with the same one again doesn't count.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Garages! &#x1F527;</b> Every gas station now has a drive-through GARAGE. Drive in and stop: REPAIR your car, FILL UP the tank, and buy upgrades for your own cars: ENGINE (faster), ARMOR (more health) and NITRO (a bigger nitro tank), 3 levels each. Upgrades stay forever. See the Phone &amp; Cars page.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>&#x1F4DC; HOW TO PLAY.</b> A new button next to TUTORIAL (or F1) opens a book with pictures: controls for your device, movement, how to rob, what every star level means, the phone, the map, quests, Sarah and secrets. Admins also get a page about the admin panel.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Jail vents and lasers.</b> Every cell has a vent near the back wall. Hold F (Triangle / Y on a controller) to crawl into the tunnels under the police station. Some tunnels are dead ends, and some have red lasers: hold the panel for 5 seconds to turn them off. After you escape you wear your prison clothes for 10 seconds. If the police see you in them, they arrest you and weld your vent shut!</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Skyscraper ladders and sniper rifles.</b> 75 skyscrapers have a ladder up the side. Climb to the roof and take the sniper rifle lying there.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Your car comes back.</b> When you're arrested or WASTED, your last own car waits for you outside the police station or hospital. Escaping jail for free also puts you outside the police station.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Traffic and driving fixes.</b> Cars never drive with nobody inside any more: when the driver gets out, the car stops and waits. Parked cars don't stand on the sidewalk any more. Your car doesn't slowly pull to the side when you drive straight.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Speed cameras and red lights.</b> Speed cameras are now big yellow boxes on a pole over the road, and they FLASH when they catch you speeding. Running a red light gives you 4 warnings first. The 5th time is a $100 fine and 1 star.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Buy or steal, body armor and new beds.</b> In stores you can pay for things with T or steal them with E. Body armor is now a real vest you can see on your character. The jail has real prison beds, and the train station screens don't jump around any more.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Threaten on a controller.</b> Threaten is now Triangle (PlayStation) or Y (Xbox). Houses don't have alarms or security cameras any more, only stores and banks.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>1500 admin commands and new talking.</b> 500 more admin commands (1500 in total), including ARREST and REMOVE ALL WEAPONS (/arrest NAME, /removeweapons NAME or all). When an admin morphs into somebody, their face changes too. People in the city have lots of new things to say, and they don't get stuck walking into walls.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Smarter traffic and bigger cars.</b> Drivers now follow real traffic light rules. On yellow they stop if they can stop safely, and drive on if they are too close to the line. They don't drive into a crossing when there is no room on the other side. Cars turning left wait for oncoming traffic. At stop signs they let the main road go first. Cars are 20% bigger and have more room inside, so tall avatars don't stick out of the roof any more. Traffic drives a little closer to the middle of the road so there is room for parked cars.</td></tr>
+   <tr><td>22 Dec 2026</td><td><b>Stop sign fix.</b> The backs of stop signs don't flicker any more. They now have a grey metal back, like real ones.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>More time without crime.</b> You now get kicked after 15 minutes of moving around without a crime (it was 3), and there is no warning. The 10 minute AFK kick is gone.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>Flip your car.</b> Is your car on its side or upside down? Press E next to it, or use the FLIP CAR button inside. Robbers also can't be arrested any more: stop them with E and they give everything back and run away.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>Lose your stars when you die, and new nitro button.</b> When you are WASTED your stars disappear. On a controller, nitro is now Circle (PlayStation) or B (Xbox). Admins can type /carhealth 5000 to change the health of the vehicle they are in, and /fillgas for a full tank.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>Any Roblox shirt or pants.</b> In the clothes store you can type the ID of any classic Roblox shirt or pants and buy it for $500 in-game cash.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>Security rooms, threaten button and seats.</b> Every house, store and bank has a SECURITY room. Turn off the alarm and delete the camera footage there before you steal, or the alarm goes off and the police find you. Hold a gun and press L (RS on a controller): people get on their knees and don't call the police. You can sit on benches, couches, chairs and stools. The game is also better protected against hackers.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>Change tasks and easy mode.</b> Admins can change somebody's heist quests, choose how many they need, or give them new random ones. Some players can have an easy mode or an extra hard mode.</td></tr>
+   <tr><td>21 Dec 2026</td><td><b>1000 new admin commands and morphs.</b> The admin panel has a MORE tab with 1000 commands, groups and a search box. Admins can morph into people from the city, police, security or the military, and talk with speech bubbles.</td></tr>
+   <tr><td>20 Dec 2026</td><td><b>Solid cars, spawn protection and Xbox.</b> You can't walk through traffic and police cars any more, and cars can't drive through each other. Nobody can kill or arrest you in the first 15 seconds after you spawn. Better Xbox controls: press VIEW to reach the buttons on the screen, and the D-pad opens the phone and map every time.</td></tr>
+   <tr><td>20 Dec 2026</td><td><b>Tanks you can drive!</b> Steal one at the military base, with infinite ammo. Fighter jets now carry 10 missiles, and the health and hunger bars are at the bottom right of the screen.</td></tr>
+   <tr><td>20 Dec 2026</td><td><b>New pass: Infinite Nitro Forever!</b> Nitro that never runs out, for 399 Robux.</td></tr>
+   <tr><td>20 Dec 2026</td><td><b>Trains, HEIST QUESTS and 10 new vehicles!</b> Train stations with screens, train crashes, the Train Driver and Bank Security jobs, 3 quests every day, and furniture you can use in every house.</td></tr>
+   <tr><td>20 Dec 2026</td><td><b>Real stores, money truck and combos.</b> Every store has a real inside now, with kitchens, clothes racks and tables of phones, and you can steal almost everything with E. Rob the new money truck, steal fast for a combo, and try the new phone. There are also many more people, cars, motorbikes, pickup trucks, fish and sharks.</td></tr>
+   <tr><td>20 Dec 2026</td><td><b>Police, food and 50 planes.</b> A new police job with your own police car, warnings and 5 minutes of police jail. Hunger bar and food. 8 new weapons, 50 planes at the airport, a Santa outfit, more people and cars, and more sharks and fish. Planes and cars smoke and crash when you shoot them, police officers get out and chase you, and there is a new arrest. Fridges open, stores have big signs, and furniture, consoles and loot look much better.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Airport and motorway!</b> Weapon detectors, shops, escalators and 5 planes to steal. See the Airport page.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Everything has details now.</b> Real fridges, kitchens, sofas, beds, TVs, bookshelves, pianos with every key, and shelves full of things in the stores.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Roads and the train.</b> Working traffic lights, signs, speed cameras, parking spots and a train around the city.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Health bar, vault wheel and controllers.</b> Fill up your health with +, turn the wheel on the vault, and play with a controller or on your phone. You also keep your stars when you are WASTED.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>The beach!</b> Blankets, umbrellas, energy drinks to steal, a deep ocean, fish and sharks.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Best friends with Sarah!</b> Earn points with hugs and high fives, and get her out of jail.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Fighter jets!</b> Steal one at the military base. Also sprinting (Shift, and Ctrl + Shift to lock it), a new arrest with a mugshot, prison numbers, slower police, and NPCs that drop to the floor.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>No crime, no play.</b> Play for 3 minutes without doing a crime and you get kicked.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Gas and jailbreaks.</b> Cars need gas now, and there are 6 gas stations to fill up at. You can also break other players out of jail.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Badges.</b> 5 badges to earn. See the Badges page.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>New people and arrests.</b> Everybody in the city now looks like a normal Roblox avatar. Cops put you in handcuffs, people drive off if you follow them, and the chat has [SERVER] tips and news. The stars only show when you&#39;re wanted, and you can&#39;t steal through walls any more. Cars have 4 seat buttons, and every car in traffic has a real driver.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Christmas.</b> Snow everywhere, gifts to steal, Christmas weapons, melee weapons and utility items. People now talk, run away or fight back.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Clothes, night and restricted areas.</b> Change your look to hide from the police, stay out of restricted areas, and watch out for cars. The city, the light and the water look much more realistic, and every house is different.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Realism update.</b> More realistic buildings, hospitals and streets, sounds, an ocean that never ends, a new police station, wanted posters with your avatar, and slow-motion jumps out of moving cars. Being arrested now takes all your cash, and the hospital costs $500. People have many more things to say.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Phone.</b> Press P to buy and spawn cars, become a police officer or heist driver, buy houses with a bed to sleep in, teleport, and take photos. Cars now have health.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Nitro.</b> Hold F while driving for pink flames and extra speed.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>Tutorial.</b> New players start near some houses and Marshle shows them how to steal, drive, use the map, rob banks and team up with bosses. Finish it for <b>$500</b>. Press the TUTORIAL button next to the mini map to watch it again.</td></tr>
+   <tr><td>19 Dec 2026</td><td><b>First test version.</b> The city, robberies, police, jail and bosses are in. Fixed missing store clerks and bank tellers, and menus that showed up blank.</td></tr>
+  </table></div>`}
+];
+
+const GAMES = [
+ {id:"arena", name:"Arena Clash ⚔️", cls:"arena", blurb:"Fast round-based duels from 1v1 to 5v5, 54 weapons and a Christmas event.", pages:ARENA_PAGES,
+  play:"https://www.roblox.com/games/105578936413063"},
+ {id:"mall", name:"Survive 99 Nights In A Mall", cls:"mall", blurb:"Team up and survive 99 nights in a giant mall full of mannequins.", pages:MALL_PAGES,
+  play:"https://www.roblox.com/games/94180037739533"},
+ {id:"city", name:"Heist County", cls:"city", blurb:"A giant city to rob, with police chases, 5 banks and criminal bosses.", pages:CITY_PAGES,
+  play:"https://www.roblox.com/games/99375582151805"}
+];
+const playBtn = g => !g.play ? `<span class="pill soon">Coming soon</span>` : `<a class="play" href="${g.play}" target="_blank" rel="noopener" aria-label="Play ${g.name} on Roblox"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>PLAY</a>`;
+const HUB = `
+  <h1>Welcome to the Marshle Studios Wiki</h1>
+  <p class="lede">Every Marshle Studios game on Roblox, in one place. Pick a game to read all about it, or press PLAY to jump into it on Roblox.</p>
+  <div class="games">${GAMES.map(g=>`<div class="gamecard"><a class="game ${g.cls}" href="#${g.id}/home"><b>${g.name}</b><span>${g.blurb}</span><small>Open the wiki →</small></a>${playBtn(g)}</div>`).join("")}</div>`;
+
+const cats = document.getElementById("cats"), page = document.getElementById("page"), gamebar = document.getElementById("gamebar");
+
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200);}
+function wire(id,url,label){const a=document.getElementById(id);if(url){a.href=url;}else{a.removeAttribute("target");a.addEventListener("click",e=>{e.preventDefault();toast(label+" link coming soon");});}}
+wire("support",LINKS.support,"Discord support");
+wire("s-discord",LINKS.discord,"Discord");
+wire("s-youtube",LINKS.youtube,"YouTube");
+wire("s-twitch",LINKS.twitch,"Twitch");
+wire("s-twitter",LINKS.twitter,"Twitter");
+
+function copy(text,btn,label){
+  const ok=()=>{btn.textContent="Copied";setTimeout(()=>btn.textContent=label,1400);};
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(ok).catch(()=>{btn.textContent="Select and copy";});
+}
+document.getElementById("copymail").onclick=e=>copy("MarshleStudios@gmail.com",e.currentTarget,"Copy email");
+
+function renderCodes(){
+  const box=document.getElementById("codes"); if(!box) return;
+  const live=new Date()<EXPIRES;
+  box.innerHTML=CODES.map(x=>`<div class="code"><span class="name">${x.c}</span><span class="rw">${x.r}</span><span class="pill ${live?"live":"exp"}">${live?"Active":"Expired"}</span><button class="btn" type="button" data-code="${x.c}">Copy</button></div>`).join("");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>copy(b.dataset.code,b,"Copy"));
+}
+/* #arena/weapons -> Arena Clash, Weapons page. Old links like #weapons still go to Arena Clash. Empty hash = the studio hub. */
+function show(){
+  const h=(location.hash||"").slice(1);
+  let [gid,pid]=h.split("/");
+  let game=GAMES.find(g=>g.id===gid);
+  if(!game && h && h!=="home"){ game=GAMES[0]; pid=h; }
+  if(!game){
+    gamebar.hidden=true; cats.innerHTML="";
+    page.innerHTML=HUB;
+    document.title="Marshle Studios Wiki";
+    return;
+  }
+  const p=game.pages.find(x=>x.id===pid)||game.pages[0];
+  gamebar.hidden=false;
+  gamebar.innerHTML=`<b>${game.name}</b>${playBtn(game)}<a href="#">← All games</a>`;
+  cats.innerHTML=game.pages.filter(x=>x.id!=="home").map(x=>`<a href="#${game.id}/${x.id}" data-id="${x.id}">${x.title}</a>`).join("");
+  cats.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.id===p.id));
+  page.innerHTML=`<div class="crumb"><a href="#">Wiki</a> / <a href="#${game.id}/home">${game.name}</a>${p.id==="home"?"":" / "+p.title}</div>`+p.html;
+  // links inside a page (like href="#codes") stay inside the same game
+  page.querySelectorAll('a[href^="#"]').forEach(a=>{const t=a.getAttribute("href").slice(1); if(t && !t.includes("/") && !GAMES.some(g=>g.id===t)) a.setAttribute("href","#"+game.id+"/"+t);});
+  document.title=(p.id==="home"?game.name:p.title+" · "+game.name)+" · Marshle Studios Wiki";
+  renderCodes();
+}
+window.addEventListener("hashchange",()=>{show();document.getElementById("page").scrollIntoView({block:"start"});});
+show();
+</script>
+
+
+
